@@ -120,7 +120,9 @@ frequency of the same station), no note shows.
 The car and the on-board computer are one place, in four parts. **Status**:
 doors, windows, lock and lights. **Trip**: range, consumption, average
 speed, arrival, the speed limit and the stopwatch — the cluster's own
-values. **Data**: coolant, battery, outside temperature, speed and revs.
+values. Opening Trip asks the cluster for them, as the stock Computer page
+does; recalculating, setting the limit and running the stopwatch go to the
+cluster too. **Data**: coolant, battery, outside temperature, speed and revs.
 **Settings**.
 
 ![Car: doors, windows and the lock](/navx/shell/car-status.png)
