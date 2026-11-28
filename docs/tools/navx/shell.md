@@ -235,6 +235,8 @@ focus, on the same dark background, and it passes the same contrast
 checks. Themes change the day look only: at night every theme goes back
 to the standard amber, easy on the eyes. A theme is a small data module, so more can be added later
 without a new firmware.
+Settings › Theme lists only the themes installed on the unit; with none,
+it shows Default alone.
 
 ![M inspired: home](/navx/shell/home-m.png)
 
