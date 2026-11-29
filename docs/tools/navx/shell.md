@@ -185,6 +185,11 @@ dates and units come from Settings, not from the language.
 **About**, the last row, shows the NavX version on the unit and who
 built it.
 
+**Service**: hold MENU for 8 seconds on Settings, as on the stock unit's
+Set screen. The page shows the software, what the shell hears on the bus
+(which modules, carbus's data), GPS and the car's sensor values, for
+checking a car or a bench.
+
 ![Settings › About](/navx/shell/about.png)
 
 ## Navigation, honestly
