@@ -191,7 +191,9 @@ pnpm navx <command> …
 [control.navx.bimmerz.app](https://control.navx.bimmerz.app) does what
 `navx serial` does, in the browser: the unit's state, the modules in its
 RAM (load, run, unload, install in flash), the flash parts and updates,
-the start list, its flash read-only, and the shell. It needs Web Serial
+the start list, its flash read-only, the shell, and a bridge from t1 to a
+K+DCAN cable on the same computer, so INPAX on the unit reaches the car's
+DS2 modules without a Link Lite. It needs Web Serial
 (Chrome, Edge or Opera on a computer) and the adapter below. **Try a demo
 unit** shows it without one. Never connect while the unit installs from a
 disc.
