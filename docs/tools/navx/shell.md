@@ -197,7 +197,8 @@ copy off over the serial port.
 ## Diagnostics
 
 The tools that are on the unit: the apps on the disc's list and the ones
-loaded into the unit's flash or memory. Nothing is listed that isn't there; with
+loaded into the unit's flash or memory (background services, marked hidden
+in the apps list, aren't shown). Nothing is listed that isn't there; with
 none it says "No tools installed". Tools that talk to the car over the K-line
 (INPA, coding, ECU flashing) need the diagnosis cable.
 
