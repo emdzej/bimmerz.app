@@ -47,7 +47,8 @@ Audio, Car, Phone, Apps, Television, Navigation, Diagnostics and Settings.
 Seven rows fit; the list scrolls for the eighth, with a marker on the
 right. Phone and Television only show up when the car actually has them —
 a phone module (or, later, our ESP32 dongle) or a TV module heard on the
-bus.
+bus. Pressing Television switches to the TV picture the way the stock unit
+does, and MENU brings the shell back.
 
 ![Home: the menu and the radio beside it](/navx/shell/home.png)
 
