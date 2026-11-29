@@ -122,7 +122,7 @@ doors, windows, lock and lights. **Trip**: range, consumption, average
 speed, arrival, the speed limit and the stopwatch — the cluster's own
 values. Opening Trip asks the cluster for them, as the stock Computer page
 does; recalculating, setting the limit and running the stopwatch go to the
-cluster too. Anything the car hasn't sent yet shows as –; the shell never fills in values of its own. **Data**: coolant, battery, outside temperature, speed and revs.
+cluster too. Anything the car hasn't sent yet shows as –; the shell never fills in values of its own. Without carbus's I-Bus ring on the unit nothing from the car can come in, and Car and Audio say "No bus data". **Data**: coolant, battery, outside temperature, speed and revs.
 **Settings**.
 
 ![Car: doors, windows and the lock](/navx/shell/car-status.png)
@@ -196,13 +196,12 @@ copy off over the serial port.
 
 ## Diagnostics
 
-Our own tools, built in: the I-Bus monitor now, then INPA, coding and ECU
-flashing. The last three talk to the car over the K-line, so they need the
-diagnosis cable; the list says which ones.
+The tools that are on the unit: the apps on the disc's list and the ones
+loaded into the unit's flash or memory. Nothing is listed that isn't there; with
+none it says "No tools installed". Tools that talk to the car over the K-line
+(INPA, coding, ECU flashing) need the diagnosis cable.
 
-![Diagnostics: the built-in tools](/navx/shell/diagnostics.png)
-
-![INPAX live values (a mockup)](/navx/shell/inpax.png)
+![Diagnostics: the tools on the unit](/navx/shell/diagnostics.png)
 
 ## Pop-ups, messages and parking
 
