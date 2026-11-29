@@ -172,7 +172,8 @@ phone yet.*
 
 Press a value and its choices appear beside it, with Cancel at the end.
 Turn to choose, press to take it. Leave it for 15 seconds and nothing
-changes.
+changes. What you choose is kept on the unit: a restart or a night parked
+brings the same settings back. The demo rows and Restart aren't kept.
 
 ![Setting the speed limit](/navx/shell/settings-edit.png)
 
