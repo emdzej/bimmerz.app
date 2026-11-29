@@ -193,7 +193,13 @@ pnpm navx <command> …
 RAM (load, run, unload, install in flash), the flash parts and updates,
 the start list, its flash read-only, the shell, and a bridge from t1 to a
 K+DCAN cable on the same computer, so INPAX on the unit reaches the car's
-DS2 modules without a Link Lite. It needs Web Serial
+DS2 modules without a Link Lite. **Build the INPAX disc** (on the start
+screen, or the INPAX disc tab) needs no unit: pick the folder that holds
+`EC-APPS` and `EDIABAS`, and it saves the disc image (our INPAX apps and
+start script with your INPA files; a CD cut to what the start script's cars
+reach, or a DVD with everything), read back file by file before it says
+done. The same disc as navx-apps `tools/disc-inpax.mjs [--cd]`, written
+with navx-emu's ISO 9660 writer. It needs Web Serial
 (Chrome, Edge or Opera on a computer) and the adapter below. **Try a demo
 unit** shows it without one. Never connect while the unit installs from a
 disc.
