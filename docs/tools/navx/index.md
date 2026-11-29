@@ -61,7 +61,7 @@ the knob, built on [INPAX](/tools/inpax/), my INPA
 interpreter. INPA talks to the modules over the K-line, the car's
 diagnosis line, not the I-Bus, so the unit needs a K-line cable to the
 diagnostic socket. The INPA scripts come
-from your own install, not from me. Work in progress — no date yet.
+from your own install, not from me. Work in progress, no date yet — but it already runs real scripts on the emulated unit and reads a real MS43 engine module, identification and fault memory included.
 
 **Coding and flashing, later** — after INPA, the same idea for
 [NCSX](/tools/ncsx/) (coding) and [NFSX](/tools/nfsx/) (reading and
