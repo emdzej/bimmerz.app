@@ -74,6 +74,7 @@ first. On the roadmap, not started.
 
 - [navx.bimmerz.app](https://navx.bimmerz.app) — the firmware and the maps; join the beta.
 - [tools.navx.bimmerz.app](https://tools.navx.bimmerz.app) — the browser tools and the emulator.
+- [control.navx.bimmerz.app](https://control.navx.bimmerz.app) — NavX Control: the unit over its serial port, in the browser.
 - [GitHub](https://github.com/emdzej/navx) — source, docs, issues.
 - [User guide](./user) · [Car functions manual](./carbus) · [New firmware](./shell) · [Developer guide](./developer)
 - [SDK documentation](https://sdk.navx.bimmerz.app) — the toolchain, the app interfaces and the UI guidelines.

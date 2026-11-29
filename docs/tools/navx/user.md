@@ -186,9 +186,19 @@ pnpm navx <command> …
 | `navx nand info\|ls\|get\|fix-navboot <dump> …` | inspect and repair a programmer's dump of the unit's NAND flash |
 | `navx serial ports` / `navx serial <port> shell\|load\|run\|unload\|delete\|apps\|info` / `navx serial bridge <unit-port> <cable-port>` | the unit's serial port with the NavX bench firmware: its shell, the unit's status (`info`: versions, RAM, disk space, file sizes, error log; also one at a time: `ver` (with which copy of each bench part runs, the flash copy or the navboot's), `mem`, `df`, `files`, `size <path>`, `temp` (the board temperature reading, raw), …; when the unit's flash doesn't answer, the commands that use it say "flash locked" until the next boot; `save` stores the unit's settings before you pull power, `reboot` restarts it, `ls <dir>` lists the unit's flash, `sum <path> --local <file>` checks a file on the unit against your copy), program modules uploaded into the unit's RAM (`load --flash` installs one in flash too, so it's loaded again at every boot; `delete` takes it off; `install <navxdup>` puts the flash copies of the bench firmware's own parts on, for later updates over the serial port; with the next bench firmware `update <dir>` sends a whole set of parts and data files, committed together so a failure or a power cut leaves the old set, then reboots and checks each part, `parts` lists them, `part <name> off\|on\|delete` switches one off (kept, not started), back on, or deletes it, `base` shows the navboot's frozen base (version, features, software set, disc), `start` shows whether this boot ran the stock start list or the one in `start.txt` (`start set <file>` checks one and puts it on, `start stock` goes back to the stock list, both from the next boot; a boot that doesn't stay up falls back to stock), `beat on|off` turns the once-a-second heartbeat line on t1 on or off for debugging (as the Setup switch; off by default), and `safe` boots the unit without its flash copies: start it, then power the unit on), and a bridge from t1 to a K+DCAN cable so an app on the unit reaches the car's modules (nothing else written to flash; needs an RS-232 adapter, see [Connecting to the serial port](#connecting-to-the-serial-port)). The bench firmware isn't released yet |
 
+### NavX Control
+
+[control.navx.bimmerz.app](https://control.navx.bimmerz.app) does what
+`navx serial` does, in the browser: the unit's state, the modules in its
+RAM (load, run, unload, install in flash), the flash parts and updates,
+the start list, its flash read-only, and the shell. It needs Web Serial
+(Chrome, Edge or Opera on a computer) and the adapter below. **Try a demo
+unit** shows it without one. Never connect while the unit installs from a
+disc.
+
 ### Connecting to the serial port
 
-The serial tools (`navx serial`, the web app's serial panel) talk to the
+The serial tools (`navx serial`, NavX Control) talk to the
 unit's own serial port. You need a **USB RS-232 adapter**: we use the
 [Waveshare USB TO RS232/485](https://www.waveshare.com/usb-to-rs232-485.htm),
 wired to the screw terminals on its RS-232 side. The port is at RS-232 level, not TTL, so a
