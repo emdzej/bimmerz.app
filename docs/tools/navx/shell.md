@@ -122,7 +122,7 @@ doors, windows, lock and lights. **Trip**: range, consumption, average
 speed, arrival, the speed limit and the stopwatch — the cluster's own
 values. Opening Trip asks the cluster for them, as the stock Computer page
 does; recalculating, setting the limit and running the stopwatch go to the
-cluster too. **Data**: coolant, battery, outside temperature, speed and revs.
+cluster too. Anything the car hasn't sent yet shows as –; the shell never fills in values of its own. **Data**: coolant, battery, outside temperature, speed and revs.
 **Settings**.
 
 ![Car: doors, windows and the lock](/navx/shell/car-status.png)
