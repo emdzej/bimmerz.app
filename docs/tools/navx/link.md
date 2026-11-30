@@ -138,7 +138,7 @@ title "Level 2: NavX Link (ESP32-C3)"
 
 part J1 connector "X1312 (nav computer)" { right 8:TX 9:RX 17:GND 18:GND }
 part U1 connector "MAX3232 module" { left R1IN T1OUT right R1OUT T1IN top VCC bottom GND }
-part U4 connector "ESP32-C3 SuperMini" { left GPIO4/RX GPIO5/TX right GPIO7/TX1 GPIO6/RX1 top 5V 3V3 bottom GND }
+part U4 connector "ESP32-C3 SuperMini" { left GPIO3/RX GPIO4/TX right GPIO1/TX1 GPIO2/RX1 top 5V 3V3 bottom GND }
 part U2 ic "L9637D" link="https://www.st.com/en/automotive-analog-and-power/l9637.html" {
   left 4:TX 1:RX
   right 6:K
@@ -148,6 +148,8 @@ part U2 ic "L9637D" link="https://www.st.com/en/automotive-analog-and-power/l963
 part U3 connector "Buck 12 → 5 V" { left IN+ IN- right OUT+ OUT- }
 part F1 fuse 500mA
 part R1 res 510
+part R2 res 10k
+part R3 res 10k
 part C1 cap 100nF
 part C2 cap 100nF
 part C3 cap 1nF
@@ -156,10 +158,12 @@ part J2 connector "OBD-II plug" { left 7:K 8:K2 16:+12V 4:CGND 5:SGND }
 
 wire J1.TX -- U1.R1IN
 wire U1.T1OUT -- J1.RX
-wire U1.R1OUT -- U4.GPIO4/RX
-wire U4.GPIO5/TX -- U1.T1IN
-wire U4.GPIO7/TX1 -- U2.TX
-wire U2.RX -- U4.GPIO6/RX1
+wire U1.R1OUT -- U4.GPIO3/RX
+wire U4.GPIO4/TX -- U1.T1IN
+wire U4.GPIO1/TX1 -- U2.TX
+wire U2.RX -- U4.GPIO2/RX1
+wire U2.TX -- R3.1
+wire U2.RX -- R2.1
 wire U2.K -- R1.1
 wire U2.K -- C3.1
 wire U2.K -- J2.K
@@ -168,17 +172,24 @@ wire SW1.2 -- J2.K2
 wire J2.+12V -- F1.1
 power VBAT = F1.2 U2.VS C2.1 R1.2 U3.IN+
 power 5V = U3.OUT+ U4.5V
-power 3V3 = U4.3V3 U1.VCC U2.VCC C1.1
+power 3V3 = U4.3V3 U1.VCC U2.VCC C1.1 R2.2 R3.2
 gnd GND = J1.17 J1.18 U1.GND U4.GND U2.GND C1.2 C2.2 C3.2 U3.IN- U3.OUT- J2.CGND J2.SGND
 near C1 U2.VCC
 near C2 U2.VS
 near C3 U2.K
+near R2 U2.RX
+near R3 U2.TX
 ```
 
 - **ESP32-C3 SuperMini** (or any ESP32-C3 board): 5 V in from the buck,
   its own 3.3 V regulator feeds the MAX3232 module and the L9637D's VCC.
-  The C3 has two UARTs and can put them on any GPIO; the K-line pins
-  drawn are a suggestion, the firmware sets them. Keep clear of the C3's strapping pins (GPIO2, 8, 9).
+  The C3 has two UARTs and can put them on any GPIO; these are the
+  pins the firmware uses (RS-232 on GPIO3/4, the K-line on GPIO1/2).
+  GPIO2 is a strapping pin and must be high at reset: the K-line RX sits
+  there because the transceiver holds it high, and R2 (10 kΩ to 3.3 V)
+  makes sure. Keep clear of GPIO8 and 9, the other strapping pins.
+- **R3, 10 kΩ** from the transceiver's TX to 3.3 V: while the ESP32
+  boots its pins float, and a low TX would pull the car's K-line low.
 - The C3 has Bluetooth LE but no Classic Bluetooth, so no audio: that is
   level 3.
 - An ESP32 awake draws tens of milliamps, which would drain the battery
