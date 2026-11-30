@@ -220,6 +220,10 @@ in the apps list, aren't shown). Nothing is listed that isn't there; with
 none it says "No tools installed". Tools that talk to the car over the K-line
 (INPA, coding, ECU flashing) need the diagnosis cable.
 
+MENU leaves a tool and the shell goes home at once; the tool gets up to
+4 seconds to finish (Engine, for one, first stops an actuator test that's
+running) before it's ended.
+
 ![Diagnostics: the tools on the unit](/navx/shell/diagnostics.png)
 
 ## Pop-ups, messages and parking
