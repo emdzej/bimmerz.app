@@ -193,6 +193,8 @@ Press a value and its choices appear beside it, with Cancel at the end.
 Turn to choose, press to take it. Leave it for 15 seconds and nothing
 changes. What you choose is kept on the unit: a restart or a night parked
 brings the same settings back. The demo rows and Restart aren't kept.
+The demo rows show made-up content at once; Demo: Bluetooth track puts a
+made-up track in the bottom note, whatever is playing.
 
 ![Setting the speed limit](/navx/shell/settings-edit.png)
 
@@ -270,8 +272,9 @@ focus, on the same dark background, and it passes the same contrast
 checks. Themes change the day look only: at night every theme goes back
 to the standard amber, easy on the eyes. A theme is a small data module, so more can be added later
 without a new firmware.
-Settings › Theme lists only the themes installed on the unit; with none,
-it shows Default alone.
+Settings › Theme lists the built-in Default first, then the themes
+installed on the unit, with the one in use marked. With none installed it
+says so: Default is the only choice.
 
 ![M inspired: home](/navx/shell/home-m.png)
 
