@@ -69,3 +69,7 @@ reports to that tool, never for news, offers or anything else, and it isn't shar
   Withdrawing it doesn't affect the answers we sent before.
 
 If we write to you from our own mailbox, those mails are kept as that mailbox keeps mail.
+
+## Contact
+
+Questions about your data, or anything else: [contact@bimmerz.app](mailto:contact@bimmerz.app).
