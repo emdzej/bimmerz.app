@@ -46,7 +46,7 @@ part U2 ic "L9637D" link="https://www.st.com/en/automotive-analog-and-power/l963
 }
 part U3 connector "Buck 12 → 5 V" { left IN+ IN- right OUT+ OUT- }
 part F1 fuse 500mA
-part R1 res 510
+part R1 res 4.7k
 part C1 cap 100nF
 part C2 cap 100nF
 part C3 cap 1nF
@@ -103,10 +103,10 @@ Parts:
   down to −24 V; VCC 3–7 V; TX is TTL-compatible (high from 2.5 V);
   TX, RX and LO have pull-ups inside, so no resistors are needed there.
   LI and LO (the L-line) stay unconnected.
-- **R1, 510 Ω** from K to VS: the pull-up of the datasheet's ISO 9141
-  application circuit (it must be 5 kΩ or less). This is the tester's
-  pull-up: a module on the bus uses a weaker one (often 4.7 kΩ), the
-  cable is the tester, so 510 Ω.
+- **R1, 4.7 kΩ** from K to VS, as on MikroE's
+  [ISO 9141 Click](https://www.mikroe.com/iso-9141-click) (L9637D, 4.7 kΩ
+  to VS, 1 nF on K): within the datasheet's limit of 5 kΩ or less. It
+  burns ~40 mW while K is held low, so any 0805 does.
 - **C1 and C2, 100 nF**, from VCC and from VS to GND, as close to the
   chip as you can: the chip's supply decoupling.
 - **C3, 1 nF** from K to GND, at the chip: it takes the fast edges and
@@ -165,9 +165,7 @@ part U2 ic "L9637D" link="https://www.st.com/en/automotive-analog-and-power/l963
 }
 part U3 connector "Buck 12 → 5 V" { left IN+ IN- right OUT+ OUT- }
 part F1 fuse 500mA
-part R1 res 510
-part R2 res 10k
-part R3 res 10k
+part R1 res 4.7k
 part C1 cap 100nF
 part C2 cap 100nF
 part C3 cap 1nF
@@ -191,8 +189,6 @@ wire U1.R1OUT -- U4.GPIO4/RX
 wire U4.GPIO3/TX -- U1.T1IN
 wire U4.GPIO1/TX1 -- U2.TX
 wire U2.RX -- U4.GPIO2/RX1
-wire U2.TX -- R3.1
-wire U2.RX -- R2.1
 wire U2.K -- R1.1
 wire U2.K -- C3.1
 wire U2.K -- J2.K
@@ -201,14 +197,12 @@ wire SW1.2 -- J2.K2
 wire J2.+12V -- F1.1
 power VBAT = F1.2 U2.VS C2.1 R1.2 U3.IN+
 power 5V = U3.OUT+ U4.5V
-power 3V3 = U4.3V3 U1.VCC U2.VCC C1.1 R2.2 R3.2 C8.1
+power 3V3 = U4.3V3 U1.VCC U2.VCC C1.1 C8.1
 gnd GND = J1.17 J1.18 U1.GND U4.GND U2.GND C1.2 C2.2 C3.2 U3.IN- U3.OUT- J2.CGND J2.SGND C6.2 C7.2 C8.2 U1.T2IN
 near C1 U2.VCC
 near C8 U1.VCC
 near C2 U2.VS
 near C3 U2.K
-near R2 U2.RX
-near R3 U2.TX
 ```
 
 - **ESP32-C3 SuperMini** (or any ESP32-C3 board): 5 V in from the buck,
@@ -216,10 +210,12 @@ near R3 U2.TX
   The C3 has two UARTs and can put them on any GPIO; these are the
   pins the firmware uses (RS-232 RX on GPIO4 and TX on GPIO3, the K-line TX on GPIO1 and RX on GPIO2).
   GPIO2 is a strapping pin and must be high at reset: the K-line RX sits
-  there because the transceiver holds it high, and R2 (10 kΩ to 3.3 V)
-  makes sure. Keep clear of GPIO8 and 9, the other strapping pins.
-- **R3, 10 kΩ** from the transceiver's TX to 3.3 V: while the ESP32
-  boots its pins float, and a low TX would pull the car's K-line low.
+  there because the transceiver holds it high (the RX pull-up inside it,
+  5–20 kΩ, holds it even without VS). Keep clear of GPIO8 and 9, the
+  other strapping pins.
+- No resistor on the transceiver's TX: while the ESP32 boots its pins
+  float, and the pull-up inside the L9637D (10–40 kΩ) keeps TX high, so
+  the car's K-line stays idle.
 - The C3 has Bluetooth LE but no Classic Bluetooth, so no audio: that is
   level 3.
 - An ESP32 awake draws tens of milliamps, which would drain the battery
