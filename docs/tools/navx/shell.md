@@ -225,7 +225,9 @@ The tools that are on the unit: the apps on the disc's list and the ones
 loaded into the unit's flash or memory that are marked as diagnosis tools
 (`diag` in the apps list; Engine, INPAX, the I-Bus monitor and the system
 monitor are). They're listed here only, and every other app under Apps
-only. Background services, marked hidden, aren't shown anywhere. Nothing
+only. Background services, marked hidden, aren't shown anywhere, and
+neither are apps marked `classic` (for the Classic look only, such as
+INPAX Classic). Nothing
 is listed that isn't there; with none it says "No tools installed". Tools that talk to the car over the K-line
 (INPA, coding, ECU flashing) need the diagnosis cable.
 
