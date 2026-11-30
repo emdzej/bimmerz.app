@@ -8,16 +8,16 @@ them are do-it-yourself, from modules you can buy, plus a few parts.
 | Level | What it is | What it gives you |
 |---|---|---|
 | 0 | A USB RS-232 cable | The serial console from a laptop: updates, `navx serial`, logs |
-| 1 | Link Lite, the K-line cable: RS-232 → K-line, to the OBD socket | The unit reaches the car's modules over the K-line (diagnosis apps on the unit) |
-| 2 | NavX Link: level 1 with an ESP32-C3 in the middle | Both at once: the K-line plus a wireless link to a phone or computer (updates over Bluetooth, gamepads, the unit online) |
-| 3 | NavX Link + Audio: level 2 on an ESP32-S31, plus a DAC | Also Bluetooth audio into the radio's CD changer input |
+| 1 | NavX K-Link, the K-line cable: RS-232 → K-line, to the OBD socket | The unit reaches the car's modules over the K-line (diagnosis apps on the unit) |
+| 2 | NavX Link Lite: level 1 with an ESP32-C3 in the middle | Both at once: the K-line plus a wireless link to a phone or computer (NavX Control over Wi-Fi; later iPhone calls over BLE, gamepads) |
+| 3 | NavX Link: level 2 on an ESP32-S31, plus a DAC | Also Bluetooth audio into the radio's CD changer input, later the full phone |
 
 *Levels 1–3 are designs: nothing here has been built and tested in a car
 yet. Each section says what comes from a datasheet and what is still a
 guess. Level 0 is the cable we use every day.*
 
 None of the levels connects to the I-Bus. The nav computer is already on
-it; for Link + Audio it plays the CD changer and the phone there itself,
+it; for Link it plays the CD changer and the phone there itself,
 and the board only sends it data over t1.
 
 ## Level 0: the serial cable
@@ -26,7 +26,7 @@ A USB RS-232 adapter wired to X1312: see
 [Connecting to the serial port](./user#connecting-to-the-serial-port).
 This is all you need for updates and the serial tools.
 
-## Level 1: Link Lite, the K-line cable
+## Level 1: NavX K-Link, the K-line cable
 
 The unit's port is RS-232, the K-line is a 12 V single-wire bus, so the
 cable needs two converters: RS-232 → logic level (a MAX3232), and
@@ -34,7 +34,7 @@ logic level → K-line (an L9637D transceiver). Power comes from the OBD
 socket.
 
 ```elmo
-title "Level 1: Link Lite (K-line cable)"
+title "Level 1: NavX K-Link (K-line cable)"
 
 part J1 connector "X1312 (nav computer)" { right 8:TX 9:RX 17:GND 18:GND }
 part U1 ic "MAX3232" link="https://www.ti.com/product/MAX3232" { left 13:R1IN 14:T1OUT right 12:R1OUT 11:T1IN top 16:VCC 1:C1+ 3:C1- 4:C2+ 5:C2- bottom 2:V+ 6:V- 10:T2IN 15:GND }
@@ -142,7 +142,7 @@ Notes:
 - While this cable is on t1, the serial console isn't: t1 is one port.
   Level 2 removes that limit.
 
-## Level 2: NavX Link
+## Level 2: NavX Link Lite
 
 The same cable with an ESP32-C3 between the two converters. The ESP32
 talks to the unit on one UART and to the K-line on the other, so the unit
@@ -152,7 +152,7 @@ L9637D is fine with VCC = 3.3 V and a 3.3 V TX (datasheet above), so no
 level shifter.
 
 ```elmo
-title "Level 2: NavX Link (ESP32-C3)"
+title "Level 2: NavX Link Lite (ESP32-C3)"
 
 part J1 connector "X1312 (nav computer)" { right 8:TX 9:RX 17:GND 18:GND }
 part U1 ic "MAX3232" link="https://www.ti.com/product/MAX3232" { left 13:R1IN 14:T1OUT right 12:R1OUT 11:T1IN top 16:VCC 1:C1+ 3:C1- 4:C2+ 5:C2- bottom 2:V+ 6:V- 10:T2IN 15:GND }
@@ -253,7 +253,7 @@ nearby can join, and the setup page asks until you do.
 | Page | What you set |
 |---|---|
 | Wi-Fi | When the board's access point is on (always, the first 10 minutes after it starts, or off), its name, password and channel; a network to join, e.g. your phone's hotspot, so the unit can go online |
-| Bluetooth | Paired devices, and what may connect: the NavX app, game controllers, and on Link + Audio music from your phone |
+| Bluetooth | Paired devices, and what may connect: the NavX app, game controllers, and on Link music from your phone |
 | Car | Whether the unit may use the K-line through the board |
 | Power | Sleep when the nav computer says so, or after it has been quiet for a while; no sleep while someone is on the page |
 | Update | New board firmware from a `.bin` file; it's checked before the board switches to it |
@@ -263,7 +263,7 @@ nearby can join, and the setup page asks until you do.
 hasn't been on a board yet. Bluetooth pairing comes with a later board
 firmware.*
 
-## Level 3: NavX Link + Audio
+## Level 3: NavX Link
 
 Level 2's wiring with an ESP32-S31 in the C3's place (it has Classic
 Bluetooth for A2DP, plus BLE and Wi-Fi), and an I2S DAC whose line output
@@ -271,7 +271,7 @@ goes into the radio's CD changer input. Until the S31 is easy to get, the
 proof of concept runs on a classic ESP32 with the same DAC module.
 
 ```elmo
-title "Level 3: NavX Link + Audio (the audio part)"
+title "Level 3: NavX Link (the audio part)"
 
 part U4 connector "ESP32 (PoC; ESP32-S31 later)" { right GPIO26/BCK GPIO25/WS GPIO22/DOUT top 5V bottom GND }
 part U5 connector "PCM5102A module" { left BCK LCK DIN SCK right L R AGND top VIN bottom GND }

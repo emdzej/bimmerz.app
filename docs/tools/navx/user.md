@@ -193,7 +193,7 @@ pnpm navx <command> …
 RAM (load, run, unload, install in flash), the flash parts and updates,
 the start list (with a **Classic / Modern** switch that restarts the unit), its flash read-only, the shell, and a bridge from t1 to a
 K+DCAN cable on the same computer, so INPAX on the unit reaches the car's
-DS2 modules without a Link Lite. **Build the INPAX disc** (on the start
+DS2 modules without a K-Link. **Build the INPAX disc** (on the start
 screen, or the INPAX disc tab) needs no unit: pick the folder that holds
 `EC-APPS` and `EDIABAS`, and it saves the disc image (our INPAX apps and
 start script with your INPA files; a CD cut to what the start script's cars
