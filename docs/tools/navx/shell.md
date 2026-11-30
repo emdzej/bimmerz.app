@@ -128,11 +128,11 @@ frequency of the same station), no note shows.
 
 ![A new station while on the Car screen](/navx/shell/audio-note.png)
 
-Turn the volume, on the BMBT or the steering wheel, and a small panel at
-the top right says which way and by how many steps, on any screen. The
-radio sets the volume and doesn't say the level, so the panel can't show
-one. The same panel shows "Radio off" when you switch the radio off, and
-"Radio on" with what plays when it comes back.
+The same note at the bottom shows the volume when you turn it, on the
+BMBT or the steering wheel, on any screen including Audio: which way, and
+by how many steps. The radio sets the volume and doesn't say the level,
+so the note can't show one. It also says "Radio off" when you switch the
+radio off, and "Radio on" with what plays when it comes back.
 
 ## Car
 
@@ -222,9 +222,11 @@ copy off over the serial port.
 ## Diagnostics
 
 The tools that are on the unit: the apps on the disc's list and the ones
-loaded into the unit's flash or memory (background services, marked hidden
-in the apps list, aren't shown). Nothing is listed that isn't there; with
-none it says "No tools installed". Tools that talk to the car over the K-line
+loaded into the unit's flash or memory that are marked as diagnosis tools
+(`diag` in the apps list; Engine, INPAX, the I-Bus monitor and the system
+monitor are). They're listed here only, and every other app under Apps
+only. Background services, marked hidden, aren't shown anywhere. Nothing
+is listed that isn't there; with none it says "No tools installed". Tools that talk to the car over the K-line
 (INPA, coding, ECU flashing) need the diagnosis cable.
 
 MENU leaves a tool and the shell goes home at once; the tool gets up to
