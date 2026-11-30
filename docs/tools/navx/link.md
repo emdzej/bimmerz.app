@@ -47,6 +47,9 @@ part U2 ic "L9637D" link="https://www.st.com/en/automotive-analog-and-power/l963
 part U3 connector "Buck 12 → 5 V" { left IN+ IN- right OUT+ OUT- }
 part F1 fuse 500mA
 part R1 res 510
+part C1 cap 100nF
+part C2 cap 100nF
+part C3 cap 1nF
 part SW1 switch_spst "bridge 7–8"
 part J2 connector "OBD-II plug" { left 7:K 8:K2 16:+12V 4:CGND 5:SGND }
 
@@ -54,15 +57,19 @@ wire J1.TX -- U1.R1IN
 wire U1.T1OUT -- J1.RX
 wire U1.R1OUT -- U2.TX
 wire U2.RX -- U1.T1IN
-net KLINE = U2.K R1.1 J2.K SW1.1
+wire U2.K -- R1.1
+wire U2.K -- C3.1
+wire U2.K -- J2.K
+wire J2.K -- SW1.1
 wire SW1.2 -- J2.K2
 wire J2.+12V -- F1.1
-net VBAT = F1.2 U2.VS R1.2 U3.IN+
-power 5V = U3.OUT+ U1.VCC U2.VCC
-gnd GND = J1.17 J1.18 U1.GND U2.GND U3.IN- U3.OUT- J2.CGND J2.SGND
+power VBAT = F1.2 U2.VS C2.1 R1.2 U3.IN+
+power 5V = U3.OUT+ U1.VCC U2.VCC C1.1
+gnd GND = J1.17 J1.18 U1.GND U2.GND C1.2 C2.2 C3.2 U3.IN- U3.OUT- J2.CGND J2.SGND
 
-group "Power from the OBD socket" { U3 F1 }
-group "OBD-II" { J2 SW1 }
+near C1 U2.VCC
+near C2 U2.VS
+near C3 U2.K
 ```
 
 Parts:
@@ -79,8 +86,13 @@ Parts:
   TX, RX and LO have pull-ups inside, so no resistors are needed there.
   LI and LO (the L-line) stay unconnected.
 - **R1, 510 Ω** from K to VS: the pull-up of the datasheet's ISO 9141
-  application circuit (it must be 5 kΩ or less). Add 100 nF from VCC and
-  from VS to GND, close to the chip.
+  application circuit (it must be 5 kΩ or less). This is the tester's
+  pull-up: a module on the bus uses a weaker one (often 4.7 kΩ), the
+  cable is the tester, so 510 Ω.
+- **C1 and C2, 100 nF**, from VCC and from VS to GND, as close to the
+  chip as you can: the chip's supply decoupling.
+- **C3, 1 nF** from K to GND, at the chip: it takes the fast edges and
+  spikes off the line (1000 pF in the usual L9637D reference circuit).
 - **Buck converter, 12 → 5 V**: any small module that takes up to 28 V
   in (e.g. MP1584), set to 5 V before you connect anything.
 - **F1, 500 mA** in the +12 V line.
@@ -136,6 +148,9 @@ part U2 ic "L9637D" link="https://www.st.com/en/automotive-analog-and-power/l963
 part U3 connector "Buck 12 → 5 V" { left IN+ IN- right OUT+ OUT- }
 part F1 fuse 500mA
 part R1 res 510
+part C1 cap 100nF
+part C2 cap 100nF
+part C3 cap 1nF
 part SW1 switch_spst "bridge 7–8"
 part J2 connector "OBD-II plug" { left 7:K 8:K2 16:+12V 4:CGND 5:SGND }
 
@@ -145,15 +160,19 @@ wire U1.R1OUT -- U4.GPIO4/RX
 wire U4.GPIO5/TX -- U1.T1IN
 wire U4.GPIO7/TX1 -- U2.TX
 wire U2.RX -- U4.GPIO6/RX1
-net KLINE = U2.K R1.1 J2.K SW1.1
+wire U2.K -- R1.1
+wire U2.K -- C3.1
+wire U2.K -- J2.K
+wire J2.K -- SW1.1
 wire SW1.2 -- J2.K2
 wire J2.+12V -- F1.1
-net VBAT = F1.2 U2.VS R1.2 U3.IN+
+power VBAT = F1.2 U2.VS C2.1 R1.2 U3.IN+
 power 5V = U3.OUT+ U4.5V
-power 3V3 = U4.3V3 U1.VCC U2.VCC
-gnd GND = J1.17 J1.18 U1.GND U4.GND U2.GND U3.IN- U3.OUT- J2.CGND J2.SGND
-group "OBD-II" { J2 SW1 }
-group "Power from the OBD socket" { U3 F1 }
+power 3V3 = U4.3V3 U1.VCC U2.VCC C1.1
+gnd GND = J1.17 J1.18 U1.GND U4.GND U2.GND C1.2 C2.2 C3.2 U3.IN- U3.OUT- J2.CGND J2.SGND
+near C1 U2.VCC
+near C2 U2.VS
+near C3 U2.K
 ```
 
 - **ESP32-C3 SuperMini** (or any ESP32-C3 board): 5 V in from the buck,
