@@ -46,7 +46,7 @@ part U2 ic "L9637D" link="https://www.st.com/en/automotive-analog-and-power/l963
 }
 part U3 connector "Buck 12 → 5 V" { left IN+ IN- right OUT+ OUT- }
 part F1 fuse 500mA
-part R1 res 4.7k
+part R1 res 510
 part C1 cap 100nF
 part C2 cap 100nF
 part C3 cap 1nF
@@ -103,10 +103,12 @@ Parts:
   down to −24 V; VCC 3–7 V; TX is TTL-compatible (high from 2.5 V);
   TX, RX and LO have pull-ups inside, so no resistors are needed there.
   LI and LO (the L-line) stay unconnected.
-- **R1, 4.7 kΩ** from K to VS, as on MikroE's
-  [ISO 9141 Click](https://www.mikroe.com/iso-9141-click) (L9637D, 4.7 kΩ
-  to VS, 1 nF on K): within the datasheet's limit of 5 kΩ or less. It
-  burns ~40 mW while K is held low, so any 0805 does.
+- **R1, 510 Ω** from K to VS: the pull-up of the datasheet's ISO 9141
+  application circuit (it must be 5 kΩ or less). This is the tester's
+  pull-up: a module on the bus uses a weaker one (often 4.7 kΩ, as on
+  MikroE's ISO 9141 Click), the cable is the tester, so 510 Ω, as the
+  ELM327 has it. It burns up to 0.37 W while K is held low: a 1210
+  (0.5 W) or a through-hole ½ W.
 - **C1 and C2, 100 nF**, from VCC and from VS to GND, as close to the
   chip as you can: the chip's supply decoupling.
 - **C3, 1 nF** from K to GND, at the chip: it takes the fast edges and
@@ -165,7 +167,7 @@ part U2 ic "L9637D" link="https://www.st.com/en/automotive-analog-and-power/l963
 }
 part U3 connector "Buck 12 → 5 V" { left IN+ IN- right OUT+ OUT- }
 part F1 fuse 500mA
-part R1 res 4.7k
+part R1 res 510
 part C1 cap 100nF
 part C2 cap 100nF
 part C3 cap 1nF
