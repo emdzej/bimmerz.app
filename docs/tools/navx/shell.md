@@ -90,6 +90,9 @@ doesn't: a large frequency, the band and which preset is playing. A row
 of preset boxes would only repeat the buttons, so it isn't there. The CD
 screen does the same with disc and track and how many discs the magazine
 holds; there's no CD text, because the changer doesn't send any.
+Radios that send their "now playing" as a screen title, with the band and
+preset in the header, show the same way; while the radio is off or not
+playing, the page says "No title from the radio".
 
 ![The radio on the full screen](/navx/shell/audio-full.png)
 
@@ -123,7 +126,7 @@ doors, windows, lock and lights. **Trip**: range, consumption, average
 speed, arrival, the speed limit and the stopwatch — the cluster's own
 values. Opening Trip asks the cluster for them, as the stock Computer page
 does; recalculating, setting the limit and running the stopwatch go to the
-cluster too. Anything the car hasn't sent yet shows as –; the shell never fills in values of its own. Without carbus's I-Bus ring on the unit nothing from the car can come in, and Car and Audio say "No bus data". **Data**: coolant, battery, outside temperature, speed and revs.
+cluster too. Anything the car hasn't sent yet shows as –; the shell never fills in values of its own. Without carbus's I-Bus ring on the unit nothing from the car can come in, and Car and Audio say "No car data". **Data**: coolant, battery, outside temperature, speed and revs.
 **Settings**.
 
 ![Car: doors, windows and the lock](/navx/shell/car-status.png)
