@@ -189,7 +189,7 @@ pnpm navx <command> …
 ### NavX Control
 
 [control.navx.bimmerz.app](https://control.navx.bimmerz.app) does what
-`navx serial` does, in the browser: the unit's state and screenshots (**Take screenshot**, or **Fetch screenshot** for the last one held on the clock button, with a PNG download), the modules in its
+`navx serial` does, in the browser. **Updates** come as one file, a NavX update (.zip): open it on the **Update** tab, and Control checks it was signed by NavX, compares it with the unit and sends only what differs (the firmware as one step, then a restart, then the apps). If anything stops it, install the same file again and it carries on where it stopped; the unit keeps its look (Classic or Modern). Also: the unit's state and screenshots (**Take screenshot**, or **Fetch screenshot** for the last one held on the clock button, with a PNG download), the modules in its
 RAM (load, run, unload, install in flash), the flash parts and updates,
 the start list (with a **Classic / Modern** switch that restarts the unit), its flash read-only, the shell, and a bridge from t1 to a
 K+DCAN cable on the same computer, so INPAX on the unit reaches the car's
