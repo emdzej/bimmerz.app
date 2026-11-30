@@ -94,6 +94,14 @@ Radios that send their "now playing" as a screen title, with the band and
 preset in the header, show the same way; while the radio is off or not
 playing, the page says "No title from the radio".
 
+The radio's own screens show on the Audio page when the radio sends them,
+under its frequency and header, and close when the radio closes them:
+TONE (balance, fader, treble and bass, with the row the radio is setting),
+SEL (seek low or high sensitivity, scan, manual tuning) and INFO (the
+radio's list, such as TP and RDS; the dial picks a row and the radio acts
+on it). The BMBT's buttons still do the work; the screen shows what the
+radio reports.
+
 ![The radio on the full screen](/navx/shell/audio-full.png)
 
 ![The CD changer](/navx/shell/audio-cd.png)
