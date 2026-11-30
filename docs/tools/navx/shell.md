@@ -91,8 +91,9 @@ of preset boxes would only repeat the buttons, so it isn't there. The CD
 screen does the same with disc and track and how many discs the magazine
 holds; there's no CD text, because the changer doesn't send any.
 Radios that send their "now playing" as a screen title, with the band and
-preset in the header, show the same way; while the radio is off or not
-playing, the page says "No title from the radio".
+preset in the header, show the same way, on FM and on AM (medium and long
+wave too, in kHz); while the radio isn't playing, the page says "No title
+from the radio", and when you switch it off, "Radio off".
 
 The radio's own screens show on the Audio page when the radio sends them,
 under its frequency and header, and close when the radio closes them:
@@ -126,6 +127,12 @@ turns it off. When the radio retunes by itself (to a stronger
 frequency of the same station), no note shows.
 
 ![A new station while on the Car screen](/navx/shell/audio-note.png)
+
+Turn the volume, on the BMBT or the steering wheel, and a small panel at
+the top right says which way and by how many steps, on any screen. The
+radio sets the volume and doesn't say the level, so the panel can't show
+one. The same panel shows "Radio off" when you switch the radio off, and
+"Radio on" with what plays when it comes back.
 
 ## Car
 
