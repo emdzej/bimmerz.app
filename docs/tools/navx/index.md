@@ -67,8 +67,8 @@ from your own install, not from me. It opens on its own start screen with the ca
 DME directly over the same K-line, with no SGBD or INPA files: live
 values, the fault memory in plain English with what the engine was doing
 when each fault was stored, and actuator tests (fuel pump, fan, DISA,
-idle speed…). The MS43 (M54) first; MS42, MS45 and the M62's BMS46
-later. It already runs on the bench unit against a real MS43. More at
+idle speed…). The MS43 (M54) and the MS42 (M52TU) so far; the MS45 and
+the M62's BMS46 later. It already runs on the bench unit against a real MS43. More at
 [navx.bimmerz.app/apps/engine](https://navx.bimmerz.app/apps/engine).
 
 **Coding and flashing, later** — after INPA, the same idea for
