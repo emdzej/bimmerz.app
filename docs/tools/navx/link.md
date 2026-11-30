@@ -29,7 +29,7 @@ This is all you need for updates and the serial tools.
 ## Level 1: Link Lite, the K-line cable
 
 The unit's port is RS-232, the K-line is a 12 V single-wire bus, so the
-cable needs two converters: RS-232 → logic level (a MAX3232 module), and
+cable needs two converters: RS-232 → logic level (a MAX3232), and
 logic level → K-line (an L9637D transceiver). Power comes from the OBD
 socket.
 
@@ -37,7 +37,7 @@ socket.
 title "Level 1: Link Lite (K-line cable)"
 
 part J1 connector "X1312 (nav computer)" { right 8:TX 9:RX 17:GND 18:GND }
-part U1 connector "MAX3232 module" { left R1IN T1OUT right R1OUT T1IN top VCC bottom GND }
+part U1 ic "MAX3232" link="https://www.ti.com/product/MAX3232" { left 13:R1IN 14:T1OUT right 12:R1OUT 11:T1IN top 16:VCC 1:C1+ 3:C1- 4:C2+ 5:C2- bottom 2:V+ 6:V- 10:T2IN 15:GND }
 part U2 ic "L9637D" link="https://www.st.com/en/automotive-analog-and-power/l9637.html" {
   left 4:TX 1:RX
   right 6:K
@@ -50,9 +50,20 @@ part R1 res 510
 part C1 cap 100nF
 part C2 cap 100nF
 part C3 cap 1nF
+part C4 cap 100nF
+part C5 cap 470nF
+part C6 cap 470nF
+part C7 cap 470nF
+part C8 cap 100nF
 part SW1 switch_spst "bridge 7–8"
 part J2 connector "OBD-II plug" { left 7:K 8:K2 16:+12V 4:CGND 5:SGND }
 
+net C1P as=label = U1.C1+ C4.1
+wire C4.2 -- U1.C1-
+net C2P as=label = U1.C2+ C5.1
+wire C5.2 -- U1.C2-
+net VP as=label = U1.V+ C6.1
+net VM as=label = U1.V- C7.1
 wire J1.TX -- U1.R1IN
 wire U1.T1OUT -- J1.RX
 wire U1.R1OUT -- U2.TX
@@ -64,20 +75,27 @@ wire J2.K -- SW1.1
 wire SW1.2 -- J2.K2
 wire J2.+12V -- F1.1
 power VBAT = F1.2 U2.VS C2.1 R1.2 U3.IN+
-power 5V = U3.OUT+ U1.VCC U2.VCC C1.1
-gnd GND = J1.17 J1.18 U1.GND U2.GND C1.2 C2.2 C3.2 U3.IN- U3.OUT- J2.CGND J2.SGND
+power 5V = U3.OUT+ U1.VCC U2.VCC C1.1 C8.1
+gnd GND = J1.17 J1.18 U1.GND U2.GND C1.2 C2.2 C3.2 U3.IN- U3.OUT- J2.CGND J2.SGND C6.2 C7.2 C8.2 U1.T2IN
 
 near C1 U2.VCC
+near C8 U1.VCC
 near C2 U2.VS
 near C3 U2.K
 ```
 
 Parts:
 
-- **MAX3232 module**: the common 3.3–5 V board with the four charge-pump
-  capacitors on it. Use its RS-232 side (R1IN, T1OUT) towards X1312 and
-  its logic side (R1OUT, T1IN) towards the L9637D. The pin numbers drawn
-  on the module are only for the drawing; go by the labels.
+- **MAX3232** (SO-16 on an adapter board, or DIP-16): its RS-232 side
+  (pins 13 R1IN, 14 T1OUT) towards X1312, its logic side (12 R1OUT,
+  11 T1IN) towards the L9637D. The charge pump needs four capacitors:
+  C4 100 nF between C1+ and C1− (pins 1, 3), C5 470 nF between C2+ and
+  C2− (4, 5), C6 470 nF from V+ (2) to GND and C7 470 nF from V− (6) to
+  GND, plus C8 100 nF across VCC (16) and GND (15), at the chip. Those
+  values work at both 3.3 V and 5 V (the datasheet's 3.0–5.5 V set). The
+  second channel is unused: T2IN (10) to GND, R2IN (8) and the outputs
+  (7, 9) open. A ready-made MAX3232 module has all of this on it and works
+  the same.
 - **L9637D** (SO-8; on an SO-8 adapter board), or the L9637 in DIP-8: the
   same chip, same pin numbers. From the
   [ST datasheet](https://www.st.com/en/automotive-analog-and-power/l9637.html):
@@ -118,7 +136,7 @@ Notes:
 - The K-line echoes everything the unit sends, as every K-line cable
   does; diagnosis software expects that.
 - OBD pin 16 is live with the car off. The cable draws well under 1 mA
-  from the datasheets (L9637D off: 120 µA), but many MAX3232 modules have
+  from the datasheets (L9637D off: 120 µA), but many ready-made MAX3232 modules have
   a power LED that draws more than the rest together: take it off, or
   unplug the cable when the car stands for weeks.
 - While this cable is on t1, the serial console isn't: t1 is one port.
@@ -137,7 +155,7 @@ level shifter.
 title "Level 2: NavX Link (ESP32-C3)"
 
 part J1 connector "X1312 (nav computer)" { right 8:TX 9:RX 17:GND 18:GND }
-part U1 connector "MAX3232 module" { left R1IN T1OUT right R1OUT T1IN top VCC bottom GND }
+part U1 ic "MAX3232" link="https://www.ti.com/product/MAX3232" { left 13:R1IN 14:T1OUT right 12:R1OUT 11:T1IN top 16:VCC 1:C1+ 3:C1- 4:C2+ 5:C2- bottom 2:V+ 6:V- 10:T2IN 15:GND }
 part U4 connector "ESP32-C3 SuperMini" { left GPIO4/RX GPIO3/TX right GPIO1/TX1 GPIO2/RX1 top 5V 3V3 bottom GND }
 part U2 ic "L9637D" link="https://www.st.com/en/automotive-analog-and-power/l9637.html" {
   left 4:TX 1:RX
@@ -153,9 +171,20 @@ part R3 res 10k
 part C1 cap 100nF
 part C2 cap 100nF
 part C3 cap 1nF
+part C4 cap 100nF
+part C5 cap 470nF
+part C6 cap 470nF
+part C7 cap 470nF
+part C8 cap 100nF
 part SW1 switch_spst "bridge 7–8"
 part J2 connector "OBD-II plug" { left 7:K 8:K2 16:+12V 4:CGND 5:SGND }
 
+net C1P as=label = U1.C1+ C4.1
+wire C4.2 -- U1.C1-
+net C2P as=label = U1.C2+ C5.1
+wire C5.2 -- U1.C2-
+net VP as=label = U1.V+ C6.1
+net VM as=label = U1.V- C7.1
 wire J1.TX -- U1.R1IN
 wire U1.T1OUT -- J1.RX
 wire U1.R1OUT -- U4.GPIO4/RX
@@ -172,9 +201,10 @@ wire SW1.2 -- J2.K2
 wire J2.+12V -- F1.1
 power VBAT = F1.2 U2.VS C2.1 R1.2 U3.IN+
 power 5V = U3.OUT+ U4.5V
-power 3V3 = U4.3V3 U1.VCC U2.VCC C1.1 R2.2 R3.2
-gnd GND = J1.17 J1.18 U1.GND U4.GND U2.GND C1.2 C2.2 C3.2 U3.IN- U3.OUT- J2.CGND J2.SGND
+power 3V3 = U4.3V3 U1.VCC U2.VCC C1.1 R2.2 R3.2 C8.1
+gnd GND = J1.17 J1.18 U1.GND U4.GND U2.GND C1.2 C2.2 C3.2 U3.IN- U3.OUT- J2.CGND J2.SGND C6.2 C7.2 C8.2 U1.T2IN
 near C1 U2.VCC
+near C8 U1.VCC
 near C2 U2.VS
 near C3 U2.K
 near R2 U2.RX
@@ -182,7 +212,7 @@ near R3 U2.TX
 ```
 
 - **ESP32-C3 SuperMini** (or any ESP32-C3 board): 5 V in from the buck,
-  its own 3.3 V regulator feeds the MAX3232 module and the L9637D's VCC.
+  its own 3.3 V regulator feeds the MAX3232 and the L9637D's VCC.
   The C3 has two UARTs and can put them on any GPIO; these are the
   pins the firmware uses (RS-232 RX on GPIO4 and TX on GPIO3, the K-line TX on GPIO1 and RX on GPIO2).
   GPIO2 is a strapping pin and must be high at reset: the K-line RX sits
