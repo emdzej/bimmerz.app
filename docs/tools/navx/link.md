@@ -138,7 +138,7 @@ title "Level 2: NavX Link (ESP32-C3)"
 
 part J1 connector "X1312 (nav computer)" { right 8:TX 9:RX 17:GND 18:GND }
 part U1 connector "MAX3232 module" { left R1IN T1OUT right R1OUT T1IN top VCC bottom GND }
-part U4 connector "ESP32-C3 SuperMini" { left GPIO3/RX GPIO4/TX right GPIO1/TX1 GPIO2/RX1 top 5V 3V3 bottom GND }
+part U4 connector "ESP32-C3 SuperMini" { left GPIO4/RX GPIO3/TX right GPIO1/TX1 GPIO2/RX1 top 5V 3V3 bottom GND }
 part U2 ic "L9637D" link="https://www.st.com/en/automotive-analog-and-power/l9637.html" {
   left 4:TX 1:RX
   right 6:K
@@ -158,8 +158,8 @@ part J2 connector "OBD-II plug" { left 7:K 8:K2 16:+12V 4:CGND 5:SGND }
 
 wire J1.TX -- U1.R1IN
 wire U1.T1OUT -- J1.RX
-wire U1.R1OUT -- U4.GPIO3/RX
-wire U4.GPIO4/TX -- U1.T1IN
+wire U1.R1OUT -- U4.GPIO4/RX
+wire U4.GPIO3/TX -- U1.T1IN
 wire U4.GPIO1/TX1 -- U2.TX
 wire U2.RX -- U4.GPIO2/RX1
 wire U2.TX -- R3.1
@@ -184,7 +184,7 @@ near R3 U2.TX
 - **ESP32-C3 SuperMini** (or any ESP32-C3 board): 5 V in from the buck,
   its own 3.3 V regulator feeds the MAX3232 module and the L9637D's VCC.
   The C3 has two UARTs and can put them on any GPIO; these are the
-  pins the firmware uses (RS-232 on GPIO3/4, the K-line on GPIO1/2).
+  pins the firmware uses (RS-232 RX on GPIO4 and TX on GPIO3, the K-line TX on GPIO1 and RX on GPIO2).
   GPIO2 is a strapping pin and must be high at reset: the K-line RX sits
   there because the transceiver holds it high, and R2 (10 kΩ to 3.3 V)
   makes sure. Keep clear of GPIO8 and 9, the other strapping pins.
