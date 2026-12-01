@@ -13,7 +13,9 @@ built into the unit's `navboot` on a modified update CD and adds:
 - **day and night colours**: switches the nav between colour set 1
   (day) and set 2 (night) by the rain/light sensor, or by sunset and
   sunrise from the nav's GPS;
-- a **Setup page** for its own settings, kept in the unit.
+- a **Setup page** for its own settings, kept in the unit;
+- **comfort features** (with Modern): the comfort blinker and the parking
+  lamps, each off until you turn it on.
 
 It uses the unit's own I-Bus connection, with no extra hardware. carbus
 runs next to the stock software. For the **Car** entry in the MENU, the
@@ -366,6 +368,40 @@ be read, carbus uses its defaults. For the sun, carbus also keeps the
 car's last GPS position there, rounded to about 10 km. It writes it
 again only after the car has moved about 100 km, or when the unit's
 clock has changed.
+
+### Comfort features
+
+Set in Modern's **Car › Comfort**. Each is **off** until you turn it on.
+Both need an E46 with the LSZ or LSZ_2 light module (carbus checks the
+module's identification; other light modules get nothing) and the key in
+position 1 or 2. carbus sends the light module's own diagnostic command,
+as a BMW tester does, and always ends it afterwards.
+
+**Comfort blinker.** Tap the turn stalk (one blink, then back) and the
+indicator blinks on that side as many times as set: 1–7, 3 by default.
+A held signal is never extended. It stops when the count is reached, at a
+blink to the other side (at once), after 2 s without a blink, after 8 s
+in any case, at key off, or when the feature is turned off.
+
+**Parking lamps.** With the key on and the light switch off, the parking
+lamps (the angel eyes on most E46) light. They go off when the switch
+turns the low beam on, or at key off. carbus repeats the command while
+they're on (the light module drops it after 10 s).
+
+**Check the rules where the car is registered:**
+- **Comfort blinker:** in UNECE countries (EU, UK), three blinks for a
+  lane change are an allowed option (Regulation 48); other counts may not
+  be. In the US, FMVSS 108 doesn't cover it; check your state.
+- **Parking lamps:** lit by day, they are not daytime running lights
+  (UNECE R48/R87). Where daytime running lights or dipped beam are
+  required by day, they don't count.
+
+Both are tested in the emulator only. Not yet known: whether the light
+module, while running the command, can override the driver's own light
+switch for a moment. carbus keeps the lamps that are on lit in its
+command, so nothing should go dark, but the first test in a car has to
+confirm it: in daylight, parked. Read-only builds act only after the
+first TEL press, as with everything else.
 
 ## Limits and known risks
 
