@@ -148,7 +148,8 @@ tap gives), welcome and coming-home lights (how long), locking as you
 drive off (at what speed), unlocking at key off, folding mirrors and
 more. Only what your car's carbus can do is listed; every feature is off
 until you turn it on. A change shows "Saving…" until carbus has kept it
-on the unit. Without NavX's carbus from the flash the page says so.
+on the unit. Without NavX's carbus from the flash the page says so. For
+now carbus does none of them yet: the page is ready for when it does.
 **Settings**.
 
 ![Car › Comfort](/navx/shell/car-comfort.png)
