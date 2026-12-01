@@ -224,9 +224,11 @@ checking a car or a bench.
 ## Navigation, honestly
 
 Instead of route guidance, a GPS page: your speed in large numbers, heading on a compass,
-coordinates, altitude and satellites, and an arrow with the distance to a
-place you saved — home, the car park, wherever. Later a trip log you can
-copy off over the serial port.
+coordinates, altitude and satellites, from the unit's own GPS receiver
+(Settings › GPS receiver turns it off). Without a fix it says "No GPS fix".
+Coming later: saving places (home, the car park, wherever) with an arrow
+and the distance to them, and a trip log you can copy off over the serial
+port; the picture shows the demo's made-up places.
 
 ![The GPS page](/navx/shell/gps.png)
 
