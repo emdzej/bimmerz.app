@@ -136,13 +136,22 @@ radio off, and "Radio on" with what plays when it comes back.
 
 ## Car
 
-The car and the on-board computer are one place, in four parts. **Status**:
-doors, windows, lock and lights. **Trip**: range, consumption, average
+The car and the on-board computer are one place, in five parts. **Status**:
+doors, windows, the sunroof, boot and bonnet, the lock and the lights. **Trip**: range, consumption, average
 speed, arrival, the speed limit and the stopwatch — the cluster's own
 values. Opening Trip asks the cluster for them, as the stock Computer page
 does; recalculating, setting the limit and running the stopwatch go to the
 cluster too. Anything the car hasn't sent yet shows as –; the shell never fills in values of its own. Without carbus's I-Bus ring on the unit nothing from the car can come in, and Car and Audio say "No car data". **Data**: coolant, battery, outside temperature, speed and revs.
+**Comfort**: the comfort features NavX's carbus does for the car, each
+turned on or off and set up here: the comfort blinker (how many blinks a
+tap gives), welcome and coming-home lights (how long), locking as you
+drive off (at what speed), unlocking at key off, folding mirrors and
+more. Only what your car's carbus can do is listed; every feature is off
+until you turn it on. A change shows "Saving…" until carbus has kept it
+on the unit. Without NavX's carbus from the flash the page says so.
 **Settings**.
+
+![Car › Comfort](/navx/shell/car-comfort.png)
 
 ![Car: doors, windows and the lock](/navx/shell/car-status.png)
 
