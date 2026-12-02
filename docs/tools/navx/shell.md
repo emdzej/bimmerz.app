@@ -52,7 +52,11 @@ does, and MENU brings the shell back.
 
 ![Home: the menu and the radio beside it](/navx/shell/home.png)
 
-![The menu scrolled to Settings](/navx/shell/home-settings.png)
+On Settings, the right side sums up what's set: day and night, the theme,
+the language, the units, the Bluetooth changer, the Link and the version.
+It's for reading only; press to open the settings themselves.
+
+![Home › Settings: what is set, at a glance](/navx/shell/home-settings.png)
 
 ## Turn and press, nothing else
 
@@ -136,7 +140,7 @@ radio off, and "Radio on" with what plays when it comes back.
 
 ## Car
 
-The car and the on-board computer are one place, in five parts. **Status**:
+The car and the on-board computer are one place, in four parts. **Status**:
 doors, windows, the sunroof, boot and bonnet, the lock and the lights. **Trip**: range, consumption, average
 speed, arrival, the speed limit and the stopwatch — the cluster's own
 values. Opening Trip asks the cluster for them, as the stock Computer page
@@ -148,8 +152,8 @@ tap gives) and the parking lamps with the key on (see [carbus: Comfort
 features](./carbus#comfort-features)). Only what your car's carbus can do
 is listed; every feature is off until you turn it on. A change shows
 "Saving…" until carbus has kept it on the unit. Without NavX's carbus from
-the flash the page says so.
-**Settings**.
+the flash the page says so. The car's own choices (the door note, the PDC view, the
+body, the speed units) are in Settings, with everything else.
 
 ![Car › Comfort](/navx/shell/car-comfort.png)
 
