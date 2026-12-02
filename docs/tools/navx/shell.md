@@ -224,7 +224,9 @@ beside it gives its Wi-Fi access point. Below it:
   or disconnect it, or forget it.
 
 Each change goes to the Link and shows its answer ("Paired", "Wait: the
-Link is busy", why it failed). Without a Link the page says "No Link";
+Link is busy", why it failed). The K-line comes first: while a
+diagnosis tool uses it, a change waits and the row offers **Send anyway**,
+which interrupts the K-line to send it. Without a Link the page says "No Link";
 a unit whose navxd is too old to talk to the Link says it needs an
 update.
 
@@ -292,7 +294,8 @@ is paired with it (Settings › Link › Discoverable, then allow
 notifications on the phone). Each one pops up the same way, with the app
 beside the title. A call offers Answer and Decline; other notes offer
 Clear when the phone allows it. The answer goes back to the phone, and a
-note cleared on the phone leaves the screen and the list.
+note cleared on the phone leaves the screen and the list. While a
+diagnosis tool has the K-line, the note offers Send anyway instead.
 
 ![A call from the iPhone, through the Link Lite](/navx/shell/link-call.png)
 
