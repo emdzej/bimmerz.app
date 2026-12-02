@@ -91,9 +91,15 @@ The radio screen is a display, not a remote. The BMBT's own buttons already
 tune, seek and store presets, and they go to the radio directly — so the
 screen doesn't repeat them. It shows what the radio reports and nothing it
 doesn't: a large frequency, the band and which preset is playing. A row
-of preset boxes would only repeat the buttons, so it isn't there. The CD
-screen does the same with disc and track and how many discs the magazine
-holds; there's no CD text, because the changer doesn't send any.
+of preset boxes would only repeat the buttons, so it isn't there.
+
+The radio's own CD player and the CD changer are two sources, and the
+shell keeps them apart. The changer's screen (the CDC tab, or BT when a
+Bluetooth adapter takes its place) shows the disc, the track and how many
+discs the magazine holds; there's no CD text, because the changer doesn't
+send any. The built-in player (the CD tab) shows the track the radio
+writes on its display ("Tr 01"), or that no disc is in: it sends nothing
+else on the bus.
 Radios that send their "now playing" as a screen title, with the band and
 preset in the header, show the same way, on FM and on AM (medium and long
 wave too, in kHz); while the radio isn't playing, the page says "No title
@@ -110,6 +116,8 @@ radio reports.
 ![The radio on the full screen](/navx/shell/audio-full.png)
 
 ![The CD changer](/navx/shell/audio-cd.png)
+
+![The radio's own CD player](/navx/shell/audio-radio-cd.png)
 
 Adapters that pose as the CD changer, BlueBus-style ones for example, can
 put a menu of their own on the nav. That works here too, drawn in the
