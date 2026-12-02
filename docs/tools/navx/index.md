@@ -61,7 +61,7 @@ the knob, built on [INPAX](/tools/inpax/), my INPA
 interpreter. INPA talks to the modules over the K-line, the car's
 diagnosis line, not the I-Bus, so the unit needs a K-line cable to the
 diagnostic socket. The INPA scripts come
-from your own install, not from me. It opens on its own start screen with the cars a MK4 came in, and it comes in two looks: the unit's own fonts and colours, or NavX's modern one. Work in progress, no date yet — but it already runs real scripts on the emulated unit and reads a real MS43 engine module: identification, fault memory and live values.
+from your own install, not from me. It opens on its own start screen with the cars a MK4 came in, and it's drawn in NavX's modern look. Work in progress, no date yet — but it already runs real scripts on the emulated unit and reads a real MS43 engine module: identification, fault memory and live values.
 
 **Engine diagnosis without INPA** — the Engine app talks to the engine's
 DME directly over the same K-line, with no SGBD or INPA files: live
