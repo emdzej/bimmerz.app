@@ -287,6 +287,15 @@ module in the car, the nav only learns that an SMS arrived (the phone's
 icon), so the note says "A new message on the phone"; message texts come
 with our own adapter.
 
+**iPhone notifications** come through the NavX Link Lite once the iPhone
+is paired with it (Settings › Link › Discoverable, then allow
+notifications on the phone). Each one pops up the same way, with the app
+beside the title. A call offers Answer and Decline; other notes offer
+Clear when the phone allows it. The answer goes back to the phone, and a
+note cleared on the phone leaves the screen and the list.
+
+![A call from the iPhone, through the Link Lite](/navx/shell/link-call.png)
+
 ![A door note](/navx/shell/door-note.png)
 
 ![A message arriving](/navx/shell/message.png)
