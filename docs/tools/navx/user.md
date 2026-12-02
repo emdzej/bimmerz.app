@@ -209,6 +209,28 @@ with navx-emu's ISO 9660 writer. It needs Web Serial
 unit** shows it without one. Never connect while the unit installs from a
 disc.
 
+### Themes
+
+The **Themes** tab manages the shell's themes on the unit. **Read the
+unit's themes** shows its eight theme slots and the theme each colour
+set uses (Set 1 and Set 2, as Settings › Set 1 / Set 2 theme on the unit).
+Then:
+
+- **install** a theme NavX ships (M inspired) or one of your own, made
+  with the SDK's `navx-theme` (**Add a theme file**). It goes into a free
+  slot, or replaces the slot that has the same theme;
+- pick each set's theme, or the built-in one;
+- **preview** any theme, by day or night, on Home or Settings. The picture
+  is drawn by the shell's own code, so it is what the unit shows;
+- **Write to the unit** sends the changes together and the screen changes
+  once they're in; **remove** frees a slot at once.
+
+Control checks every file before sending it, as the unit would: a broken
+file, an old theme without an id, or a second copy of a theme already
+installed is refused. It needs the navxd that reads files back; with an
+older one the tab shows the slots by size only and can't tell which theme
+each set uses. The same tab is on a NavX Link's own page.
+
 ### Capturing the I-Bus
 
 Some car features can only be mapped from a car that has them, such as the

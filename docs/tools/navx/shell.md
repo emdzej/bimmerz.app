@@ -364,9 +364,9 @@ Prefer a sportier look? Settings has **M inspired**: a thin
 light-blue, dark-blue and red stripe under the status bar and a blue
 focus, on the same dark background, and it passes the same contrast
 checks. A theme is a small file, so more can be added later without a
-new firmware: the unit takes up to eight on its flash. Installing them
-from NavX Control, each one checked first (contrast included), is on the
-way.
+new firmware: the unit takes up to eight on its flash. NavX Control's
+**Themes** tab installs and removes them, shows each one as the unit draws
+it, and picks the theme of each set ([NavX Control](./user#themes)).
 
 Each colour set has its own theme: Settings › Set 1 theme and Set 2
 theme. Night colours picks the set used after dark; by day the shell uses
