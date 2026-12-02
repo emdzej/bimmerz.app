@@ -261,6 +261,27 @@ nearby can join, and the setup page asks until you do.
 hasn't been on a board yet. Bluetooth pairing comes with a later board
 firmware.*
 
+#### The USB-C port
+
+The board's USB-C port can be a serial port for an app on a computer.
+What it carries is a setting saved on the board, set before the app
+opens the port:
+
+| Mode | The port carries |
+|---|---|
+| Unit (default) | The unit's serial console, as on the cable: NavX Control, `navx serial` |
+| I-Bus | The car's I-Bus as raw bytes, through the unit, for any I-Bus app. Listen only, unless sends are turned on in NavX Control |
+| K-line | The board's own K-line, as a K+DCAN-style cable for diagnosis apps; it works without the unit |
+| Off | Nothing |
+
+A session lasts as long as the app has the port open: closing it ends
+it, and the board goes back to idle. Nothing in the data stops it, so any
+app works unchanged. To change the mode, or to stop a session from
+outside, use the board's setup page, NavX Control, or **Settings › Link
+› USB port** on the unit.
+
+*The USB port's modes come with the next board firmware.*
+
 On the unit, the Modern shell's **Settings › Link** shows the same
 board: Wi-Fi and Bluetooth on or off, discoverable for a few minutes,
 search and pair, and the paired devices (see [the new firmware's

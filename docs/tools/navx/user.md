@@ -209,6 +209,33 @@ with navx-emu's ISO 9660 writer. It needs Web Serial
 unit** shows it without one. Never connect while the unit installs from a
 disc.
 
+### Capturing the I-Bus
+
+Some car features can only be mapped from a car that has them, such as the
+aux heater. If yours has one and you'd like to help, you can record what
+the car's modules say on the I-Bus and send us the file. You need the
+serial cable below, or a [NavX Link](./link).
+
+1. In NavX Control, open the **I-Bus** tab and press **Start** (57600 is
+   the right rate for the cable). The unit sends what it hears on the
+   I-Bus, decoded as it arrives. It only listens: nothing is sent to the
+   car.
+2. Narrow it down if you like: a filter takes hex addresses or device
+   names, e.g. `RAD, IKE`. **Pause view** stops the scrolling while
+   recording goes on.
+3. Use the feature as usual. Press **Marker** (with a note if you want,
+   e.g. "heater on") each time you do something, so we can line your
+   actions up with the frames.
+4. **Stop**, then **Save…**. The file is plain text, one frame per line
+   (time, direction, from, to, the decoded message, the frame in hex),
+   with your markers in between.
+
+The capture keeps running while you look at other tabs. What they would
+send to the unit waits until you stop it. I-Bus frames can carry the car's
+VIN and mileage, and Control says so before it saves: look the file over
+before you send it to anyone. The unit needs the navxd update that
+streams the I-Bus; **Try a demo unit** shows the tab with a made-up bus.
+
 ### Connecting to the serial port
 
 The serial tools (`navx serial`, NavX Control) talk to the
