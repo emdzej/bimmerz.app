@@ -206,12 +206,14 @@ With a NavX Link up, Phone is on Home too, also without a phone module
 (the car's own phone wins when there's one). The Link Lite brings the
 iPhone's notifications, so its Phone page has Messages and the calls
 among them: a missed call, or one ringing now, with Answer and Decline.
+Each row's icon says what it is: an envelope for a message (an SMS, a
+chat, a mail), the phone for a call or voicemail.
 It says plainly that there's no phonebook or dialling: the Lite shows
 the phone's notes only. The full Link will add the phonebook and recent
 calls. All of it works with the knob; the steering-wheel buttons will
 be a shortcut on top, never the only way.
 
-![Phone through the Link Lite: Messages and a missed call](/navx/shell/link-phone.png)
+![Phone through the Link Lite: Messages with a missed call, a mail and an SMS](/navx/shell/link-phone.png)
 
 *The phone-module screens above are a mockup from the emulator, with
 made-up names.*
