@@ -345,15 +345,21 @@ just in a screenshot.
 
 ![The radio at night](/navx/shell/audio-night.png)
 
-Prefer a sportier look? Settings › Theme has **M inspired**: a thin
+Prefer a sportier look? Settings has **M inspired**: a thin
 light-blue, dark-blue and red stripe under the status bar and a blue
 focus, on the same dark background, and it passes the same contrast
-checks. Themes change the day look only: at night every theme goes back
-to the standard amber, easy on the eyes. A theme is a small data module, so more can be added later
-without a new firmware.
-Settings › Theme lists the built-in Default first, then the themes
-installed on the unit, with the one in use marked. With none installed it
-says so: Default is the only choice.
+checks. A theme is a small file, so more can be added later without a
+new firmware: the unit takes up to eight on its flash. Installing them
+from NavX Control, each one checked first (contrast included), is on the
+way.
+
+Each colour set has its own theme: Settings › Set 1 theme and Set 2
+theme. Night colours picks the set used after dark; by day the shell uses
+the other one, so you can have M inspired by day and the standard amber
+at night, or the same theme in both. Each list shows the built-in Default
+first, then the themes installed on the unit, with the one in use marked.
+With none installed it says so: Default is the only choice. Home ›
+Settings shows the theme once when both sets use it, or both names.
 
 ![M inspired: home](/navx/shell/home-m.png)
 
