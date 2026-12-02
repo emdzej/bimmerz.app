@@ -236,6 +236,11 @@ beside it gives its Wi-Fi access point. Below it:
 - **Wi-Fi** on or off. Off also takes the Link's access point away, and
   NavX Control over Wi-Fi with it; over USB it stays.
 - **Bluetooth** on or off.
+- **USB port**: what the Link's USB-C port gives an app on a computer:
+  the unit's console, the I-Bus, the K-line, or nothing (see
+  [the USB-C port](./link#the-usb-c-port)). While an app has it open,
+  the row says "in use". A Link whose firmware doesn't report it shows
+  "—".
 - **Discoverable** for 2, 5 or 10 minutes, so a phone or a gamepad can
   find the Link and pair. The row counts the minutes left.
 - **Search for devices** lists what's near that can pair; press one to
@@ -249,6 +254,13 @@ diagnosis tool uses it, a change waits and the row offers **Send anyway**,
 which interrupts the K-line to send it. Without a Link the page says "No Link";
 a unit whose navxd is too old to talk to the Link says it needs an
 update.
+
+While a computer records the I-Bus through the unit (NavX Control's
+I-Bus tab, see [Capturing the I-Bus](./user#capturing-the-i-bus)), the
+page has one more row, **I-Bus on t1**, with or without a Link: press it
+to stop the stream. In raw mode (an I-Bus app has the cable), Home ›
+Settings says so too, and the Link can't be changed until it's stopped;
+a unit restart always ends it.
 
 ![Settings › Link with a gamepad paired](/navx/shell/settings-link.png)
 
