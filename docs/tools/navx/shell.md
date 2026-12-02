@@ -187,7 +187,7 @@ coordinates are kept.
 
 ## Phone
 
-![Phone: Messages, Contacts and Favourites beside the menu](/navx/shell/phone.png)
+![Phone: Notifications, Contacts and Favourites beside the menu](/navx/shell/phone.png)
 
 One Phone page, whatever the phone is. A phone module in the car — BMW's
 or a BlueBus — builds its own screens and sends them as text for the
@@ -204,8 +204,8 @@ yet shows as a plain list.
 
 With a NavX Link up, Phone is on Home too, also without a phone module
 (the car's own phone wins when there's one). The Link Lite brings the
-iPhone's notifications, so its Phone page has Messages and the calls
-among them: a missed call, or one ringing now, with Answer and Decline.
+iPhone's notifications, so its Phone page has Notifications: messages,
+mail and the calls among them: a missed call, or one ringing now, with Answer and Decline.
 Each row's icon says what it is: an envelope for a message (an SMS, a
 chat, a mail), the phone for a call or voicemail.
 It says plainly that there's no phonebook or dialling: the Lite shows
@@ -213,7 +213,7 @@ the phone's notes only. The full Link will add the phonebook and recent
 calls. All of it works with the knob; the steering-wheel buttons will
 be a shortcut on top, never the only way.
 
-![Phone through the Link Lite: Messages with a missed call, a mail and an SMS](/navx/shell/link-phone.png)
+![Phone through the Link Lite: Notifications with a missed call, a mail and an SMS](/navx/shell/link-phone.png)
 
 *The phone-module screens above are a mockup from the emulator, with
 made-up names.*
@@ -322,14 +322,15 @@ unit restarts into the disc's installer, the same way stock does it. A disc
 for another set is left alone, and so is a disc with the version already
 installed, so a disc left in after its update doesn't start it again.
 
-## Pop-ups, messages and parking
+## Pop-ups, notifications and parking
 
 Door and window notes appear over whatever is on the screen, and reverse
-gear brings up the parking distance view. Messages — an SMS from the
-phone, or a note from the firmware itself — arrive the same way: press to
+gear brings up the parking distance view. Notifications — an SMS from the
+phone, a call or mail, or a note from the firmware itself — arrive the same way: press to
 read, turn to dismiss. While you're moving, you only see who it's from;
 the text waits until you stop (or a setting says otherwise). What you
-missed stays under Phone, with a badge in the status bar. With a phone
+missed stays under Phone › Notifications, with a bell and the count in
+the status bar. With a phone
 module in the car, the nav only learns that an SMS arrived (the phone's
 icon), so the note says "A new message on the phone"; message texts come
 with our own adapter.
