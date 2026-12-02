@@ -285,6 +285,15 @@ running) before it's ended.
 
 ![Diagnostics: the tools on the unit](/navx/shell/diagnostics.png)
 
+## Update discs
+
+A BMW software update disc works with Modern too: put it in while the unit
+runs, as with the stock software. Modern checks that the disc is for this
+unit (its own software set), says "Updating from the disc", and about five
+seconds later the unit restarts into the disc's installer, the same way
+stock does it. A disc for another set is left alone, and a disc already in
+at power-on is the boot's business, not Modern's.
+
 ## Pop-ups, messages and parking
 
 Door and window notes appear over whatever is on the screen, and reverse
