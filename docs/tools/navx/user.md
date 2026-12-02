@@ -79,8 +79,13 @@ then the main menu.
   [car functions](./carbus) show it.
 - **GPS** (in the Car panel): where the emulated car is. Choose a fixed
   position, this browser's location, a GPX file (played at 1–10×) or a
-  route typed as `lat, lon` lines, driven at the speed you set. The nav
-  receives it as from its own receiver, with wheel speed to match. Without
+  route typed as `lat, lon` lines, driven at the speed you set. A map
+  (OpenStreetMap) shows the car, the route or the track: click it to move
+  the car (fixed) or add a waypoint (route), or paste a position, as
+  `51.79942, 19.47181` or as map sites copy it (`51°47'57.9"N 19°28'18.5"E`).
+  The map's tiles load from OpenStreetMap's servers, only while a GPS
+  source is chosen.
+  The nav receives it as from its own receiver, with wheel speed to match. Without
   GPS it stays at its default position near Wetzlar. Turns are not
   modelled well yet.
 - **Rain/light sensor** (in the Car panel): the light level and reasons (twilight, darkness, tunnel…) the sensor reports to the light module.
