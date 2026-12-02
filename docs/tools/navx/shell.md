@@ -201,9 +201,34 @@ phone yet.*
 Press a value and its choices appear beside it, with Cancel at the end.
 Turn to choose, press to take it. Leave it for 15 seconds and nothing
 changes. What you choose is kept on the unit: a restart or a night parked
-brings the same settings back. The demo rows and Restart aren't kept.
-The demo rows show made-up content at once; Demo: Bluetooth track puts a
-made-up track in the bottom note, whatever is playing.
+brings the same settings back. Restart and the Demo page aren't kept.
+
+**Demo** has its own page: Message, Door note, Park distance and
+Bluetooth track each show made-up content at a press. Bluetooth track
+puts a made-up track in the bottom note, whatever is playing.
+
+![Settings › Demo: the door note](/navx/shell/settings-demo.png)
+
+**Link** is the NavX Link board on the unit's t1 port. The first row
+names it (Link Lite or Link) with its firmware version, and the help
+beside it gives its Wi-Fi access point. Below it:
+
+- **Wi-Fi** on or off. Off also takes the Link's access point away, and
+  NavX Control over Wi-Fi with it; over USB it stays.
+- **Bluetooth** on or off.
+- **Discoverable** for 2, 5 or 10 minutes, so a phone or a gamepad can
+  find the Link and pair. The row counts the minutes left.
+- **Search for devices** lists what's near that can pair; press one to
+  pair it.
+- **Paired devices** come next: connected or not, and a press to connect
+  or disconnect it, or forget it.
+
+Each change goes to the Link and shows its answer ("Paired", "Wait: the
+Link is busy", why it failed). Without a Link the page says "No Link";
+a unit whose navxd is too old to talk to the Link says it needs an
+update.
+
+![Settings › Link with a gamepad paired](/navx/shell/settings-link.png)
 
 ![Setting the speed limit](/navx/shell/settings-edit.png)
 

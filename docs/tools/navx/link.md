@@ -261,6 +261,12 @@ nearby can join, and the setup page asks until you do.
 hasn't been on a board yet. Bluetooth pairing comes with a later board
 firmware.*
 
+On the unit, the Modern shell's **Settings › Link** shows the same
+board: Wi-Fi and Bluetooth on or off, discoverable for a few minutes,
+search and pair, and the paired devices (see [the new firmware's
+Settings](./shell.md#settings-without-holding-buttons)). The board's side
+of it comes with the same later firmware.
+
 ## Level 3: NavX Link
 
 Level 2's wiring with an ESP32-S31 in the C3's place (it has Classic
