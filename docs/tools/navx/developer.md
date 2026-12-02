@@ -29,6 +29,52 @@ bench firmware (`navx serial <port> load <module>`). The first big test
 is Doom ([emdzej/navx-doom](https://github.com/emdzej/navx-doom)), which
 boots and plays its demo in the emulator; bring your own WAD.
 
+## The I-Bus over the serial port
+
+With the navxd update that streams the I-Bus, a program on a computer can
+read the car's I-Bus through the unit's serial port (t1): over the plain
+cable, or through a [NavX Link](./link) in its default *unit* mode. NavX
+Control's I-Bus tab uses exactly this. It only listens: nothing a host
+sends goes onto the I-Bus.
+
+**Lines.** The host sends a line and navxd answers with `NAVX …` lines,
+next to its usual ones:
+
+| Host | Unit |
+|---|---|
+| `ibus on [<addr>[,<addr>…]] [9600\|57600]` | `NAVX ibus on <all\|68,3b,…> <rate> tick=10`, at 9600; then t1 runs at `<rate>` |
+| | `NAVX ibus <t ms> <src> <dst> <frame hex>[ s]` per frame: the whole frame (src, length, dst, data, XOR); ` s` when the unit sent it |
+| | `NAVX ibus lost <n>` when frames were dropped |
+| `ibus off` | `NAVX ibus off [idle\|busy\|stop\|none]` |
+| `ibus` | the state |
+| | `NAVX ibus failed usage\|rate` |
+
+- Up to 8 addresses; a frame passes when its source or destination is
+  one of them. No list: everything.
+- `ibus on …` again replaces the filter and keeps the stream alive. With
+  no byte from the host for 30 s the stream ends (`off idle`).
+- An end the host didn't ask for goes out at the stream's rate, then
+  again at 9600.
+- Other commands are still answered while it streams. A transfer pauses
+  it. Every boot starts with it off.
+
+**Raw**, for I-Bus programs that expect the bus bytes themselves:
+`ibus raw [<addrs>]` answers `NAVX ibus raw`, then t1 runs at 9600 8E1
+(the I-Bus framing) and carries only the frames' bytes. It listens
+only, and navxd sends nothing else. Any of these brings the line protocol
+back, each answered with `NAVX ibus lines` (in 8E1, then the line returns
+to 8N1):
+
+- a BREAK: a `00` after at least 1 s of quiet;
+- a guarded `+++`: 1 s quiet, `+++` within 1 s, 1 s quiet (a frame in
+  the guard starts it over);
+- the unit's **Settings › Link › I-Bus on t1** row;
+- an app on the unit taking t1;
+- a restart: raw is never saved, so the unit always boots to lines.
+
+If the unit restarts while a program is still writing to the port, those
+bytes land in its boot console: close the program first.
+
 ## Reference
 
 - [docs/formats.md](https://github.com/emdzej/navx/blob/main/docs/formats.md) — file formats, each claim with how it was verified.
