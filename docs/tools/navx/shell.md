@@ -398,6 +398,12 @@ text is drawn in a bitmap font of our own, pixel by pixel on the unit's
 written in Latin script — Polish, Czech, Hungarian, German, French, Nordic
 and the rest — and names that don't fit end in "…" rather than shrinking.
 
+The apps use the same font. It's one part in the unit's flash, shared by
+all of them, not a copy inside each app, which keeps every app about 20 KB
+smaller. An app started on a unit without that part doesn't open; its log
+says the font part is missing (exit status 221). A NavX update installs
+it.
+
 ## Alongside BlueBus
 
 A car may already have a [BlueBus](https://www.bluebus.dev/). The new
