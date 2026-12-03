@@ -189,6 +189,17 @@ outlines are traced from plan-view blueprints by
 [getoutlines.com](https://getoutlines.com) (CC BY 4.0); only the
 coordinates are kept.
 
+NavX Control can also install drawn bodies, made in tools.navx's Bodies
+tool. The first is an E46 Touring, drawn in more detail. A drawn body
+lists first in Settings › Body. On Car › Status it shows open doors swung
+out in red, an open bonnet or tailgate in yellow, and short rays at the
+lamps when the lights are on. PDC uses its own smaller drawing. A
+sunroof shows only while it's open, so cars without one never show it.
+
+![Car › Status with a drawn body: two doors and the tailgate open, the lights on](/navx/shell/body-file-status.png)
+
+![PDC with a drawn body](/navx/shell/body-file-pdc.png)
+
 ![E38](/navx/shell/body-e38.png)
 
 ![E39 Touring](/navx/shell/body-e39-touring.png)
