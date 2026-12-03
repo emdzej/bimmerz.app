@@ -292,8 +292,11 @@ Start and the Xbox button are MENU; on a keyboard, the arrows turn,
 Enter presses, Esc goes back, Home is MENU. To change one, pick **Learn
 a key**, press the button or key, then choose what it does (Knob left or
 right, Press, MENU, MENU hold, Back, or nothing). **Reset to defaults**
-puts every key back. A game (NES) takes its pad for itself while it
-runs; the Xbox button still gets you out.
+puts every key back. Holding a turn key keeps turning; holding the press
+key for a second is a long press, like the knob. Apps on their own
+screen (EDIABAS, the I-Bus monitor) take the same keys. A game (NES)
+takes its pad for itself while it runs; the Xbox button still gets you
+out.
 
 ![Settings › Input](/navx/shell/settings-input.png)
 
