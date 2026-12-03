@@ -400,8 +400,7 @@ Both are tested in the emulator only. Not yet known: whether the light
 module, while running the command, can override the driver's own light
 switch for a moment. carbus keeps the lamps that are on lit in its
 command, so nothing should go dark, but the first test in a car has to
-confirm it: in daylight, parked. Read-only builds act only after the
-first TEL press, as with everything else.
+confirm it: in daylight, parked.
 
 ## Limits and known risks
 
