@@ -254,6 +254,10 @@ nav's own audio, the way the guidance speaks, at the radio's volume.
 Choosing one plays it once. The sounds are our own; nothing of BMW's
 audio is used.
 
+The clock and dates follow the car: when the instrument cluster is set
+to the 12-hour clock or month/day dates (the stock Set screen's Clock
+and Date), NavX's status bar and apps show them that way too.
+
 **Brightness** sets the screen's brightness the way the stock Set
 screen does, from −10 to +10: each step goes to the board monitor at
 once, and Cancel puts the last value back.
