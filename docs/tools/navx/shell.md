@@ -257,10 +257,12 @@ beside it gives its Wi-Fi access point. Below it:
   "—".
 - **Discoverable** for 2, 5 or 10 minutes, so a phone or a gamepad can
   find the Link and pair. The row counts the minutes left.
-- **Search for devices** lists what's near that can pair; press one to
-  pair it.
-- **Paired devices** come next: connected or not, and a press to connect
-  or disconnect it, or forget it.
+- **Devices** counts the paired ones and the ones the last search found.
+  The devices themselves are in the panel beside the list, not rows of
+  their own. Press the row and the panel takes the focus: **Search**
+  looks for what's near that can pair, a found device pairs at a press,
+  and a paired one (connected or not) offers Connect or Disconnect, and
+  Forget. **‹ Back** (or the back button) returns to the list.
 
 Each change goes to the Link and shows its answer ("Paired", "Wait: the
 Link is busy", why it failed). The K-line comes first: while a
@@ -276,7 +278,7 @@ to stop the stream. In raw mode (an I-Bus app has the cable), Home ›
 Settings says so too, and the Link can't be changed until it's stopped;
 a unit restart always ends it.
 
-![Settings › Link with a gamepad paired](/navx/shell/settings-link.png)
+![Settings › Link: the devices in the side panel after a search](/navx/shell/settings-link.png)
 
 ![Setting the speed limit](/navx/shell/settings-edit.png)
 
