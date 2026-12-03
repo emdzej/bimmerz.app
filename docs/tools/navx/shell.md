@@ -97,9 +97,9 @@ The radio's own CD player and the CD changer are two sources, and the
 shell keeps them apart. The changer's screen (the CDC tab, or BT when a
 Bluetooth adapter takes its place) shows the disc, the track and how many
 discs the magazine holds; there's no CD text, because the changer doesn't
-send any. The built-in player (the CD tab) shows the track the radio
-writes on its display ("Tr 01"), or that no disc is in: it sends nothing
-else on the bus.
+send any. The built-in player (the CD tab) shows its track: from the player's own
+status on the bus, or else from what the radio writes on its display
+("TR 01"), or that no disc is in.
 Radios that send their "now playing" as a screen title, with the band and
 preset in the header, show the same way, on FM and on AM (medium and long
 wave too, in kHz); while the radio isn't playing, the page says "No title
@@ -241,14 +241,21 @@ brings the same settings back. Restart and the Tests page aren't kept.
 through the NavX Link: Off, Chime, Soft or Bells. It plays through the
 nav's own audio, the way the guidance speaks, at the radio's volume.
 Choosing one plays it once. The sounds are our own; nothing of BMW's
-audio is used. A sound never cuts into the guidance: asked while it
+audio is used.
+
+**Sound volume** (1 to 15) is how loud our sounds play: the radio plays
+them at that volume, the way it plays the guidance at the nav's own
+volume. Each step plays the chime while you choose, as the stock
+volume setting does. A sound starts a moment after it's asked for (the
+radio switches over first). A sound never cuts into the guidance: asked while it
 speaks, it plays right after.
 
 **Tests** has its own page: Message, Door note, Park distance and
 Bluetooth track each show made-up content at a press. Bluetooth track
 puts a made-up track in the bottom note, whatever is playing. Sound
-plays the notification sound (or Chime), and says why if it can't (the
-unit's NavX needs an update, or the sound file isn't on the unit).
+plays the notification sound (or Chime) and says what happened: Played,
+or why not (a sound is already playing, the sound file isn't on the
+unit, or the unit's NavX needs an update).
 
 ![Settings › Tests: the door note](/navx/shell/settings-demo.png)
 
