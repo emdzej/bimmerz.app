@@ -232,6 +232,27 @@ installed is refused. It needs the navxd that reads files back; with an
 older one the tab shows the slots by size only and can't tell which theme
 each set uses. The same tab is on a NavX Link's own page.
 
+### Bodies
+
+The **Bodies** tab puts car bodies on the unit: the car drawn on Modern's
+Car screens (Car › Status, Home and PDC). **Read the unit's bodies** shows
+its eight body slots and the body the Car screens draw. Then:
+
+- **install and use** a body NavX ships (the E46 Touring) or one you made
+  in tools.navx › Bodies (**Add a body file**). It goes into a free slot,
+  or replaces the slot with the same body, and the Car screens draw it once
+  it's in;
+- pick which installed body the Car screens draw, or leave it to the
+  unit's own pick (Settings › Body on the unit, with its built-in cars);
+- **preview** a body closed, with everything open, or with the lights on,
+  drawn as the unit draws it;
+- **remove** frees a slot at once.
+
+Control checks every body file before sending it, as the unit does. A
+slot shows its body's name when Control has the same file (a shipped one,
+or one you added on this page). Removing a body needs the newest navxd;
+with an older one, replace the slot instead.
+
 ### Capturing the I-Bus
 
 Some car features can only be mapped from a car that has them, such as the
