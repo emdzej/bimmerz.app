@@ -185,7 +185,7 @@ pnpm navx <command> …
 | `navx cd --iso <stock.iso> [--add <module>]… [--console] --version NNNN -o <out.iso>` | update CD with modules added and the version changed; `--console` makes the serial port the console (permanent on a unit, see below) |
 | `navx cd --iso <stock.iso> --mk3-add <module>… -o <out.iso>` | the same for the MK3 software on the disc: modules added to every MK3 set |
 | `navx cd --iso <disc.iso> … --apps <dir> -o <out.iso>` | apps the unit can install from the disc, in a new `APPS` folder: the folder's `APPS.TXT` (one app a line, with `version=` and `section=apps\|diagnostics\|games`) and its files. Each app is checked as the unit would check it, and `sha=` is filled in. Nothing already on the disc moves |
-| `… --apps <dir> --auto <FILE,…>` | those apps are marked `auto`: the unit installs them by itself after the disc's update, once (#199; needs the navxd that does it) |
+| `… --apps <dir> --auto <FILE,…>` | those apps are marked `auto`: the unit installs them by itself at the first boot with the disc in, once per disc (#199) |
 | `navx mk3 --cd <iso> [--expect <module>]` | install the disc's MK3 software on the emulated MK3 with its own CD loader, then boot the unit from the flash it wrote (emulator only, not checked on a car) |
 | `navx flash --cd <iso or dir> <flashdir>` | install the CD's software into an emulated flash |
 | `navx boot --flash <dir> [--cd <iso or dir>]` | boot the unit in the emulator |
