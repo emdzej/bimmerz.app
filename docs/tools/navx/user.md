@@ -43,6 +43,7 @@ All tools work on the same `navboot`:
 | **Language** | the menu text: pick the language to **replace** and one to **translate from**, edit strings in place with a preview in the unit's menu font, or export **CSV** (opens in a spreadsheet) / JSON, translate, and import it. Polish letters (ą ć ę ł ń ś ź ż …) are added to the fonts when you save |
 | **Modules** | the modules in the pool, with header and CRC checks |
 | **Voices** | voice prompts, female and male: play words and phrases, export WAV, replace words. Each phrase shows in English what it says (the same prompt in every language), and you can search them; the hints come from listening and can be off, so play a phrase before relying on one |
+| **Bodies** | the car drawn on Modern's Car screens, as a body file (.nxbd): a base outline plus a layer for every door, lid, window and lamp, closed and open or on, in a large size (Car › Status) and a small one (PDC). Draw each layer by hand (pencil, eraser, line, rectangle, fill, move, undo) over the base, or paste or drop a picture onto it and set its scale, place and threshold (or keep only 1 px edges); the preview shows any state in the theme colours. Open a body file, and save one: it's checked and read back first. Needs no navboot. Leave BMW's logos out of a body you share |
 
 **Save navboot** writes the edited pool after re-checking every module.
 
