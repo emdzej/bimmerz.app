@@ -254,10 +254,15 @@ nav's own audio, the way the guidance speaks, at the radio's volume.
 Choosing one plays it once. The sounds are our own; nothing of BMW's
 audio is used.
 
-**Sound volume** (1 to 15) is how loud our sounds play: the radio plays
-them at that volume, the way it plays the guidance at the nav's own
-volume. Each step plays the chime while you choose, as the stock
-volume setting does. A sound starts a moment after it's asked for (the
+**Brightness** sets the screen's brightness the way the stock Set
+screen does, from −10 to +10: each step goes to the board monitor at
+once, and Cancel puts the last value back.
+
+**Sound volume** is how loud our sounds play. **Nav**, the default,
+follows the nav's own volume (the stock Navi. volume, which the
+guidance uses); 1 to 15 sets one of its own. The radio plays our
+sounds at that volume, the way it plays the guidance. Each step plays
+the chime while you choose, as the stock volume setting does. A sound starts a moment after it's asked for (the
 radio switches over first). A sound never cuts into the guidance: asked while it
 speaks, it plays right after.
 
