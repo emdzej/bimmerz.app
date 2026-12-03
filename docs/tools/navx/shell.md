@@ -258,6 +258,12 @@ The clock and dates follow the car: when the instrument cluster is set
 to the 12-hour clock or month/day dates (the stock Set screen's Clock
 and Date), NavX's status bar and apps show them that way too.
 
+**Clock** (24 h or 12 h) and **Date** (dd.mm or mm/dd) set them in the
+car, as the stock Set screen does: the cluster changes, and NavX
+follows. Like stock, picking 12 h also switches the date to mm/dd, and
+24 h back to dd.mm; Date can then be changed on its own. Your other
+cluster settings (distance, consumption, temperature) stay as they are.
+
 **Brightness** sets the screen's brightness the way the stock Set
 screen does, from −10 to +10: each step goes to the board monitor at
 once, and Cancel puts the last value back.
