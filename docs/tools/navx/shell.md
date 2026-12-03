@@ -325,6 +325,22 @@ running) before it's ended.
 
 ![Diagnostics: the tools on the unit](/navx/shell/diagnostics.png)
 
+## Games: NES
+
+**NES** (under Apps) plays a NES game on the whole screen. You bring
+the game: your own ROM, put on the unit. NavX ships none. A game with
+battery saves keeps them on the unit between drives. There's no sound.
+
+It plays with game pads only. The knob and the BMBT buttons don't play.
+Pair a Bluetooth pad with the NavX Link Lite or Link (Settings › Link ›
+Devices), or use NavX Control's pad input from a computer. The first two
+connected pads are players 1 and 2. With no pad connected, the game
+waits on a **Connect a game pad** screen and starts once a pad connects.
+If a pad drops out mid-game, the game pauses on the same screen. On a
+unit whose NavX can't read pads yet, the screen says so.
+
+MENU ends the game and takes you back to the shell.
+
 ## Update discs
 
 A BMW software update disc works with Modern too: put it in while the unit
