@@ -285,6 +285,18 @@ unit, or the unit's NavX needs an update).
 
 ![Settings › Tests: the door note](/navx/shell/settings-demo.png)
 
+**Input** says what a game pad's buttons and a keyboard's keys do on the
+unit, once they're paired with the NavX Link. They work straight away:
+the pad's d-pad turns the knob, A presses it, B goes back a screen,
+Start and the Xbox button are MENU; on a keyboard, the arrows turn,
+Enter presses, Esc goes back, Home is MENU. To change one, pick **Learn
+a key**, press the button or key, then choose what it does (Knob left or
+right, Press, MENU, MENU hold, Back, or nothing). **Reset to defaults**
+puts every key back. A game (NES) takes its pad for itself while it
+runs; the Xbox button still gets you out.
+
+![Settings › Input](/navx/shell/settings-input.png)
+
 **Link** is the NavX Link board on the unit's t1 port. The first row
 names it (Link Lite or Link) with its firmware version, and the help
 beside it gives its Wi-Fi access point. Below it:
