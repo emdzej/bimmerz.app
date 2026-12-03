@@ -235,13 +235,22 @@ made-up names.*
 Press a value and its choices appear beside it, with Cancel at the end.
 Turn to choose, press to take it. Leave it for 15 seconds and nothing
 changes. What you choose is kept on the unit: a restart or a night parked
-brings the same settings back. Restart and the Demo page aren't kept.
+brings the same settings back. Restart and the Tests page aren't kept.
 
-**Demo** has its own page: Message, Door note, Park distance and
+**Notification sound** is the sound when a phone notification comes
+through the NavX Link: Off, Chime, Soft or Bells. It plays through the
+nav's own audio, the way the guidance speaks, at the radio's volume.
+Choosing one plays it once. The sounds are our own; nothing of BMW's
+audio is used. A sound never cuts into the guidance: asked while it
+speaks, it plays right after.
+
+**Tests** has its own page: Message, Door note, Park distance and
 Bluetooth track each show made-up content at a press. Bluetooth track
-puts a made-up track in the bottom note, whatever is playing.
+puts a made-up track in the bottom note, whatever is playing. Sound
+plays the notification sound (or Chime), and says why if it can't (the
+unit's NavX needs an update, or the sound file isn't on the unit).
 
-![Settings › Demo: the door note](/navx/shell/settings-demo.png)
+![Settings › Tests: the door note](/navx/shell/settings-demo.png)
 
 **Link** is the NavX Link board on the unit's t1 port. The first row
 names it (Link Lite or Link) with its firmware version, and the help
