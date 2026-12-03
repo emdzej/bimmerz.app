@@ -164,7 +164,10 @@ the flash the page says so. The car's own choices (the door note, the PDC view, 
 body, the speed units) are in Settings, with everything else.
 **Coding**: opens the Coding app, an app of its own on the unit's
 flash; without it the tab says to install it. It shows the unit's own coding and lets you change a few of its
-settings. Nothing is written until you apply. Applying lists every change
+settings. The country code offers only the values we've checked on a
+unit: Standard, Emergency (a red Emergency row in MENU) and Warning (a
+driver warning page at start); any other value shows as "other" and is
+kept as it is. Nothing is written until you apply. Applying lists every change
 first; a risky one asks a second time and says what could stop working.
 The unit then restarts and asks "Keep the new coding?" with Undo
 selected; if you don't keep it within a few seconds, the old coding comes
