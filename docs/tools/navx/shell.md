@@ -43,7 +43,8 @@ there instead is a GPS page (below).
 ## Home
 
 The menu sits on the left, the selected function on the right, live:
-Audio, Car, Phone, Apps, Television, Navigation, Diagnostics and Settings.
+Audio, Car, Phone, Apps, Games, Television, Navigation, Diagnostics and
+Settings.
 Seven rows fit; the list scrolls for the eighth, with a marker on the
 right. Phone and Television only show up when the car actually has them —
 a phone module (or, later, our ESP32 dongle) or a TV module heard on the
@@ -393,9 +394,39 @@ running) before it's ended.
 
 ![Diagnostics: the tools on the unit](/navx/shell/diagnostics.png)
 
+## Apps on the unit
+
+Apps, Games and Diagnostics list what the unit has: the apps on its flash,
+then the ones on the disc in the drive, marked **on CD**. An app's disc's
+list says which of the three it goes in. Press an app to start it.
+
+Hold the knob on an app for its menu:
+
+- **On the flash:** Start, App info, Uninstall (press twice: it asks
+  first), and what the disc offers for it, if the disc has it too:
+  **Update to** a newer version, **Downgrade to** an older one (asks
+  first), **Reinstall** the same version, **Replace from CD** when a
+  version isn't known (asks first), or **Installed** when the disc's is
+  the same. A newer one on the disc shows in the list as **update on CD**.
+- **On the disc only:** Install to flash (with its size and the free
+  flash), Start from CD, App info.
+
+App info shows the version, the size, what the app needs (a game pad,
+the K-line cable…) and a line about it. Installing copies the app from the
+disc to the flash, checks it, and keeps the old state if anything fails or
+the power goes; the app is there at once, no restart. A running app can't
+be removed or replaced. This is also how apps get onto a unit after the
+first NavX update: they come on the update disc.
+
+Settings › Apps shows the free flash, the background parts that have no
+row of their own, and **Remove CD apps**, which removes every app that
+came from a disc (it asks first).
+
+![Hold the knob on an app: its menu](/navx/shell/app-menu.png)
+
 ## Games: NES
 
-**NES** (under Apps) plays a NES game on the whole screen. You bring
+**NES** (under Games) plays a NES game on the whole screen. You bring
 the game: your own ROM, put on the unit. NavX ships none. A game with
 battery saves keeps them on the unit between drives. There's no sound.
 
