@@ -140,6 +140,17 @@ frequency of the same station), no note shows.
 
 ![A new station while on the Car screen](/navx/shell/audio-note.png)
 
+Press TONE or SELECT on the radio while you're on another screen, or in
+an app, and a panel over the lower half shows what the radio is setting:
+bass, treble, fader and balance as bars (the one the knob changes
+framed), or the search mode. The radio takes the knob itself while its
+menu is open, so the screen underneath doesn't move. The panel goes when
+the radio closes its menu, 8 seconds after the last change, or on MENU.
+Over parking it's a small panel between the distance arcs. On the
+radio's own screen nothing changes.
+
+![The radio's TONE menu over the I-Bus monitor](/navx/shell/tone-overlay.png)
+
 The same note at the bottom shows the volume when you turn it, on the
 BMBT or the steering wheel, on any screen including Audio: which way, and
 by how many steps. The radio sets the volume and doesn't say the level,
