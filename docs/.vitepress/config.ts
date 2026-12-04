@@ -92,6 +92,45 @@ export default defineConfig({
           items: [toolEntry("xbusx", "XBUSX")],
         },
         {
+          text: "Engine ECUs (MS4x)",
+          items: [
+            {
+              text: "MS43-EMU",
+              items: [
+                { text: "Overview", link: "/tools/ms43-emu/" },
+                { text: "Open the emulator ↗", link: "https://ms43-emu.bimmerz.app" },
+                { text: "User guide", link: "/tools/ms43-emu/user" },
+                { text: "Developer guide", link: "/tools/ms43-emu/developer" },
+              ],
+              collapsed: true,
+            },
+            {
+              text: "MS43 wiki",
+              items: [
+                { text: "Overview", link: "/tools/ms43-wiki/" },
+                { text: "Open the wiki ↗", link: "https://ms43-wiki.bimmerz.app" },
+              ],
+              collapsed: true,
+            },
+            {
+              text: "MS42 wiki",
+              items: [
+                { text: "Overview", link: "/tools/ms42-wiki/" },
+                { text: "Open the wiki ↗", link: "https://ms42-wiki.bimmerz.app" },
+              ],
+              collapsed: true,
+            },
+            {
+              text: "BMS46 wiki",
+              items: [
+                { text: "Overview", link: "/tools/bms46-wiki/" },
+                { text: "Open the wiki ↗", link: "https://bms46-wiki.bimmerz.app" },
+              ],
+              collapsed: true,
+            },
+          ],
+        },
+        {
           text: "Head unit",
           items: [
             {

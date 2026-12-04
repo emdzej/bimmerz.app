@@ -48,6 +48,26 @@ features:
     link: /tools/xbusx/
     linkText: Open
 
+  - title: MS43-EMU
+    details: The MS43 engine ECU running in your browser. Real firmware, sensors you can move, injectors, coils and DS2 you can watch.
+    link: /tools/ms43-emu/
+    linkText: Open
+
+  - title: MS43 WIKI
+    details: The M54 engine ECU, documented. Memory map, checksums, every map, DS2, fault codes and pinout.
+    link: /tools/ms43-wiki/
+    linkText: Open
+
+  - title: MS42 WIKI
+    details: The M52TU engine ECU, documented. The same reference for the Siemens MS42.
+    link: /tools/ms42-wiki/
+    linkText: Open
+
+  - title: BMS46 WIKI
+    details: The M43TU engine ECU, documented. 256 KB flash layout, 239 maps, checksums and DS2.
+    link: /tools/bms46-wiki/
+    linkText: Open
+
   - title: NAVX
     details: Your MK4 navigation, opened up. Edit colours, images and voices, run the unit in a browser emulator, add a car screen to the stock unit.
     link: /tools/navx/

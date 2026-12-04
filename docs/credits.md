@@ -47,6 +47,14 @@ them too.
   cross-referenced during bootmode development.
 - **ME7BootTool.py** — open-source Python flasher. Reference for the
   MiniMon command protocol.
+- **[MS4x Dev Team and community](https://www.ms4x.net)** — the MS42 and MS43
+  TunerPro XDFs (GPL-3.0) that the MS42 and MS43 wikis catalogue and check
+  against the firmware, redistributed there with credit.
+- **[Bartek0x00/BMS46-Wiki](https://github.com/Bartek0x00/BMS46-Wiki)** — the
+  BMS46 map and variable definitions and pinout (MIT) the BMS46 wiki is built
+  on.
+- **[XeTK/BMW-BMS46-Flasher](https://github.com/XeTK/BMW-BMS46-Flasher)** — the
+  DS2 ROM reader for the BMS46.
 - **Community TunerPro XDF patchlists** (MS42 v1.7.1, MS43 v2.9.2) —
   firmware layout tables (UIF base, ISN offset, immo-clear range, ECU
   number, software version) extracted from these community-maintained
