@@ -98,10 +98,9 @@ export default defineConfig({
               text: "NAVX",
               items: [
                 { text: "Overview", link: "/tools/navx/" },
-                { text: "User guide", link: "/tools/navx/user" },
-                { text: "Car functions (carbus)", link: "/tools/navx/carbus" },
-                { text: "New firmware", link: "/tools/navx/shell" },
-                { text: "NavX Link (DIY)", link: "/tools/navx/link" },
+                { text: "User guide ↗", link: "https://navx.bimmerz.app/guide" },
+                { text: "Tools reference (CLI)", link: "/tools/navx/user" },
+                { text: "Car functions: building a disc", link: "/tools/navx/carbus" },
                 { text: "Developer guide", link: "/tools/navx/developer" },
                 { text: "SDK documentation ↗", link: "https://sdk.navx.bimmerz.app" },
                 { text: "Support privacy", link: "/privacy" },

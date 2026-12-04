@@ -43,17 +43,17 @@ machine.
 voice export/import, building modules from C, and building the modified
 update CD. See the [user guide](./user).
 
-**The new firmware** — [Car functions (carbus)](./carbus) is the manual:
-how to install it, which buttons open what, and every screen. It's coming
-soon as a closed beta.
+**The new firmware** — the car functions are in the user guide's
+[Car functions](https://navx.bimmerz.app/guide/car); building a car disc
+from the command line is in [Car functions: building a disc](./carbus).
 
 **Build your own apps** — the NavX SDK compiles C into programs for the
 unit, with the app interfaces, a UI library and the guidelines for the new
 screens. The code isn't public yet; the documentation is, at
 [sdk.navx.bimmerz.app](https://sdk.navx.bimmerz.app).
 
-**A new look** — [New firmware](./shell) shows where it's going: our own
-screens for the whole unit, operated with the knob alone.
+**A new look** — Modern, our own screens for the whole unit, operated
+with the knob alone: see [Using Modern](https://navx.bimmerz.app/guide/modern).
 
 **Diagnostics on the unit** — I'm working on INPA running on the nav
 itself: BMW's diagnostic test procedures on the car's own screen, with
@@ -84,5 +84,5 @@ first. On the roadmap, not started.
 - [tools.navx.bimmerz.app](https://tools.navx.bimmerz.app) — the browser tools and the emulator.
 - [control.navx.bimmerz.app](https://control.navx.bimmerz.app) — NavX Control: the unit over its serial port, in the browser.
 - [GitHub](https://github.com/emdzej/navx) — source, docs, issues.
-- [User guide](./user) · [Car functions manual](./carbus) · [New firmware](./shell) · [Developer guide](./developer)
+- [User guide](https://navx.bimmerz.app/guide) · [Tools reference](./user) · [Building a car disc](./carbus) · [Developer guide](./developer)
 - [SDK documentation](https://sdk.navx.bimmerz.app) — the toolchain, the app interfaces and the UI guidelines.

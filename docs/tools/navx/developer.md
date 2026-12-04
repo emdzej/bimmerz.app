@@ -33,7 +33,7 @@ boots and plays its demo in the emulator; bring your own WAD.
 
 With the navxd update that streams the I-Bus, a program on a computer can
 read the car's I-Bus through the unit's serial port (t1): over the plain
-cable, or through a [NavX Link](./link) in its default *unit* mode. NavX
+cable, or through a [NavX Link](https://navx.bimmerz.app/guide/link) in its default *unit* mode. NavX
 Control's I-Bus tab uses exactly this. It only listens: nothing a host
 sends goes onto the I-Bus.
 
