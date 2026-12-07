@@ -21,16 +21,24 @@ PROBE reads a BMW Standard Tools layout: the folder that holds `EDIABAS/`, `EC-A
 flashing, the SP-Daten folders such as `E46_v74`). Open it from the header's data button:
 
 - **A local folder.** The browser asks once for read access; the next visit asks again with one click.
+- **A zip**, read in place: nothing is unpacked or copied, PROBE reads each file from the zip as it needs it, so a
+  2 GB bundle opens in a second. The tree may sit at the zip's top or inside one folder. In Chrome, Edge and Opera the
+  next visit asks again with one click, like a folder; other browsers forget it when the page closes.
 - **A remote folder** over HTTP(S). The server needs a `csfs-manifest.json` at the folder's root, written by
   `probe data manifest <folder>` (see the [developer guide](./developer)). Served from another site, it must send
   `Access-Control-Allow-Origin` (`*` or `https://probe.bimmerz.app`), and over HTTPS.
-- **An imported zip**, copied into the browser's own storage (OPFS). Forget it from the same menu.
+- **A remote zip**: give the URL of a `.zip` instead of a folder. PROBE reads it with range requests (the zip's
+  index, then the files it uses), never the whole archive, and needs no manifest. The server must honour `Range`
+  and, from another site, allow CORS and expose `Content-Length` and `Content-Range`.
+- **A zip copied into the browser** (OPFS), for working offline without the file; it takes the zip's unpacked size
+  in browser storage. Forget it from the same menu.
 
 Installs tend to be big and repetitive (the same scripts in INPA, NCS Expert and WinKFP; an SP-Daten set's SGBDs
 already in EDIABAS). **Utilities → Data bundle builder** turns one or more of them into a minimal folder holding only
 what PROBE reads (below).
 
-A link can hand PROBE a hosted folder: `https://probe.bimmerz.app/?data=https://your.server/bmw/` opens with it
+A link can hand PROBE a hosted folder or zip: `https://probe.bimmerz.app/?data=https://your.server/bmw/` (or
+`…/bmw.zip`) opens with it
 and remembers it (append `#/inpa` and the like to land on a module). If you already use another source, PROBE asks
 before switching.
 

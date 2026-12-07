@@ -54,6 +54,11 @@ plan as JSON, `--no-manifest` skips the manifest.
 Serve the folder with CORS (`Access-Control-Allow-Origin`) and HTTPS, then open
 `https://probe.bimmerz.app/?data=https://your.server/bmw/`. Regenerate the manifest when the tree changes.
 
+Or host one zip: `cd /srv/bmw && zip -r ../bmw.zip .`, serve it and link `?data=https://your.server/bmw.zip`. No
+manifest: PROBE reads the zip's central directory and then single entries by HTTP `Range`. The host must answer
+ranges with `206` (most static hosts and CDNs do) and, cross-origin, send `Access-Control-Allow-Origin` and
+`Access-Control-Expose-Headers: Content-Length, Content-Range`.
+
 ## A deployment of your own
 
 `PROBE_DATA_URL` at build time fixes the data folder (no data picker). The Support button needs `VITE_ALIAS_URL`
