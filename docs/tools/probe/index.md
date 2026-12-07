@@ -24,11 +24,21 @@ header's K-line instead of opening their own, so there's still only one connecti
 **Tune** edits firmware: a hex view with type interpretation and bookmarks, or structured editing through a
 TunerPro `.xdf` definition.
 
+## Utilities
+
+The **INPA script editor** writes and compiles `.IPS` scripts; the **INPA script patcher** changes an `.IPO`'s
+texts and constants, or applies a [community patch](https://github.com/emdzej/ipo-community-patches), and runs
+the result in Diagnose without saving. The **Support** button at the end of the header reaches us.
+
+Step by step: the [user guide](./user). Building it, the `probe` command, hosting a data folder: the
+[developer guide](./developer).
+
 ## What you need
 
 A Chromium-based browser (Chrome, Edge, Opera) for Web Serial, a K+DCAN cable, and your own BMW install: a
 local folder, a remote folder described by a `csfs-manifest.json` (`probe data manifest <folder>` writes one), or
-an imported zip. PROBE ships none of BMW's data and uploads nothing.
+an imported zip; a `?data=<url>` link opens PROBE with a hosted folder. PROBE ships none of BMW's data and uploads
+nothing.
 
 ## Licence
 

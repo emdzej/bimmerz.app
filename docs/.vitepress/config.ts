@@ -84,6 +84,8 @@ export default defineConfig({
               items: [
                 { text: "Overview", link: "/tools/probe/" },
                 { text: "Open PROBE ↗", link: "https://probe.bimmerz.app" },
+                { text: "User guide", link: "/tools/probe/user" },
+                { text: "Developer guide", link: "/tools/probe/developer" },
               ],
               collapsed: true,
             },
