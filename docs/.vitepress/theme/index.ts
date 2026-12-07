@@ -4,6 +4,9 @@ import { h } from "vue";
 import MStripe from "./MStripe.vue";
 import NewsFeed from "./NewsFeed.vue";
 import PostHeader from "./PostHeader.vue";
+import ProductFeature from "./ProductFeature.vue";
+import ToolGrid from "./ToolGrid.vue";
+import HeroBlueprints from "./HeroBlueprints.vue";
 import "./custom.css";
 
 /** Renders each ```elmo block (see config.ts) to SVG; elmo loads only on pages that have one. */
@@ -29,10 +32,14 @@ const theme: Theme = {
   Layout: () =>
     h(DefaultTheme.Layout, null, {
       "layout-top": () => h(MStripe),
+      // The home hero's image: crossfading chassis blueprints instead of a static logo.
+      "home-hero-image": () => h(HeroBlueprints),
     }),
   enhanceApp({ app, router }) {
     app.component("NewsFeed", NewsFeed);
     app.component("PostHeader", PostHeader);
+    app.component("ProductFeature", ProductFeature);
+    app.component("ToolGrid", ToolGrid);
     if (typeof window === "undefined") return;
     const rerender = () => window.setTimeout(renderElmo, 0);
     const prev = router.onAfterRouteChanged;

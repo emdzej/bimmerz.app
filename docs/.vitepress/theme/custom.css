@@ -143,3 +143,30 @@
 .phone-shots figure { margin: 0; }
 .phone-shots img { width: 100%; border-radius: 12px; border: 1px solid var(--vp-c-divider); }
 .phone-shots figcaption { font-size: 13px; color: var(--vp-c-text-2); text-align: center; margin-top: 4px; }
+
+/* Home page: prose blocks between the product features and tool grids (index.md). */
+.home-prose {
+  padding: 48px 0 40px;
+  border-top: 1px solid var(--vp-c-divider);
+}
+/* The divider spans the page; the text keeps a readable measure. */
+.home-prose > * { max-width: 760px; }
+.home-prose h2 {
+  margin-top: 0;
+  border-top: 0;
+  padding-top: 0;
+}
+.home-prose h2 + p { margin-top: 12px; }
+.home-prose h2:not(:first-child) { margin-top: 40px; }
+/* The hero has no image now: let the text breathe and sit above the first product. */
+.VPHome .VPHomeHero { padding-bottom: 24px; }
+.VPHome .VPHomeHero .tagline { max-width: 640px; }
+
+/* Home hero: the blueprints (HeroBlueprints.vue) are wide drawings, not the square logo the default box expects. */
+.VPHome .VPHero .image { margin: 8px 0 0; }
+.VPHome .VPHero .image-container { width: 100%; height: auto; transform: none; }
+.VPHome .VPHero .image-bg { display: none; }
+@media (min-width: 960px) {
+  .VPHome .VPHero .image { margin: 0; }
+  .VPHome .VPHero .image-container { width: 100%; }
+}

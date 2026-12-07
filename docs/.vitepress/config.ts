@@ -67,7 +67,6 @@ export default defineConfig({
     },
 
     nav: [
-      { text: "Hub", link: "https://hub.bimmerz.app" },
       { text: "Tools", link: "/tools/" },
       { text: "News", link: "/news/" },
       { text: "Credits", link: "/credits" },
@@ -80,20 +79,20 @@ export default defineConfig({
         {
           text: "Diagnostic & coding",
           items: [
-            toolEntry("ediabasx", "EDIABASX"),
-            toolEntry("inpax", "INPAX"),
-            toolEntry("ncsx", "NCSX"),
-            toolEntry("nfsx", "NFSX"),
-            toolEntry("tunex", "TUNEX"),
+            {
+              text: "PROBE",
+              items: [
+                { text: "Overview", link: "/tools/probe/" },
+                { text: "Open PROBE ↗", link: "https://probe.bimmerz.app" },
+              ],
+              collapsed: true,
+            },
           ],
         },
         {
-          text: "Bus & ECU",
-          items: [toolEntry("xbusx", "XBUSX")],
-        },
-        {
-          text: "Engine ECUs (MS4x)",
+          text: "Research",
           items: [
+            toolEntry("xbusx", "XBUSX"),
             {
               text: "MS43-EMU",
               items: [
@@ -149,11 +148,22 @@ export default defineConfig({
           ],
         },
         {
-          text: "Aftersales support",
+          text: "Aftersales",
           items: [
             toolEntry("tisx", "TISX"),
             toolEntry("etkx", "ETKX"),
             toolEntry("wdsx", "WDSX"),
+          ],
+        },
+        {
+          text: "Legacy (frozen, now in PROBE)",
+          collapsed: true,
+          items: [
+            toolEntry("ediabasx", "EDIABASX"),
+            toolEntry("inpax", "INPAX"),
+            toolEntry("ncsx", "NCSX"),
+            toolEntry("nfsx", "NFSX"),
+            toolEntry("tunex", "TUNEX"),
           ],
         },
       ],
@@ -167,7 +177,7 @@ export default defineConfig({
 
     footer: {
       message:
-        "Most projects are <a href='https://polyformproject.org/licenses/noncommercial/1.0.0/'>PolyForm Noncommercial</a>; some are MIT — see each repo for the canonical licence.",
+        "PROBE is <a href='https://www.gnu.org/licenses/agpl-3.0.html'>AGPL-3.0</a> (commercial licence available); NavX, the aftersales and legacy tools are <a href='https://polyformproject.org/licenses/noncommercial/1.0.0/'>PolyForm Noncommercial</a>; the wikis and MS43-EMU are MIT. Each repo's LICENSE is the canonical statement.",
       copyright:
         "Not affiliated with BMW AG. Designed and built in Poland by <a href='https://emdzej.pl'>Michał Jaskólski</a>. <a href='/privacy'>Support privacy</a> · <a href='mailto:contact@bimmerz.app'>contact@bimmerz.app</a>",
     },
