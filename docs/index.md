@@ -11,7 +11,7 @@ hero:
 const probeShots = [
   { src: "/featured/probe/home.webp", caption: "One app: Diagnose, Code, Flash and Tune" },
   { src: "/featured/probe/diagnose.webp", caption: "Diagnose: MS43 analogue values from a bench ECU (no sensors, hence −48 °C)" },
-  { src: "/featured/probe/code.webp", caption: "Code: start from the chassis" },
+  { src: "/featured/probe/code.webp", caption: "Code: a module read from the car, with English hints and the FA checked" },
   { src: "/featured/probe/flash.webp", caption: "Flash: direct DS2 on the same cable" },
   { src: "/featured/probe/tune.webp", caption: "Tune: hex view, or maps through an XDF" },
 ];
