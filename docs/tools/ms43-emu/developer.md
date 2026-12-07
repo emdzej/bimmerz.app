@@ -1,6 +1,6 @@
 # MS43-EMU: developer guide
 
-TypeScript monorepo, MIT licensed: [github.com/emdzej/ms43-emu](https://github.com/emdzej/ms43-emu).
+TypeScript monorepo under the [AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.html), with a [commercial licence](https://github.com/emdzej/ms43-emu/blob/main/COMMERCIAL.md) for uses it doesn't fit: [github.com/emdzej/ms43-emu](https://github.com/emdzej/ms43-emu).
 
 | Package | What it is |
 |---|---|

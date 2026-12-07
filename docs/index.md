@@ -135,10 +135,10 @@ Every project here exists because owners shouldn't be locked out of fixing what 
 
 Each project says it in its own `LICENSE`; here is the short version.
 
-**PROBE** is free software under the [GNU AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.html). Use it, change it, share it, run it as a service: keep the copyright and the attribution, and offer your changes under the same licence. If that doesn't fit what you're building, a [commercial licence](https://github.com/emdzej/probe/blob/main/COMMERCIAL.md) is available.
+**PROBE** and **MS43-EMU** are free software under the [GNU AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.html). Use them, change them, share them, run them as a service: keep the copyright and the attribution, and offer your changes under the same licence. If that doesn't fit what you're building, a commercial licence is available ([PROBE](https://github.com/emdzej/probe/blob/main/COMMERCIAL.md), [MS43-EMU](https://github.com/emdzej/ms43-emu/blob/main/COMMERCIAL.md)).
 
-**NavX**, **TISX**, **ETKX**, **WDSX** and the legacy tools are under [PolyForm Noncommercial 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0/): free for personal and other non-commercial use.
+**TISX**, **ETKX**, **WDSX** and the legacy tools are under [PolyForm Noncommercial 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0/): free for personal and other non-commercial use.
 
-The **wikis** and **MS43-EMU** are [MIT](https://opensource.org/license/mit).
+The **wikis** are [MIT](https://opensource.org/license/mit).
 
 </div>

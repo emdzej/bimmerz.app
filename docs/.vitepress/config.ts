@@ -179,7 +179,7 @@ export default defineConfig({
 
     footer: {
       message:
-        "PROBE is <a href='https://www.gnu.org/licenses/agpl-3.0.html'>AGPL-3.0</a> (commercial licence available); NavX, the aftersales and legacy tools are <a href='https://polyformproject.org/licenses/noncommercial/1.0.0/'>PolyForm Noncommercial</a>; the wikis and MS43-EMU are MIT. Each repo's LICENSE is the canonical statement.",
+        "PROBE and MS43-EMU are <a href='https://www.gnu.org/licenses/agpl-3.0.html'>AGPL-3.0</a> (commercial licence available); the aftersales and legacy tools are <a href='https://polyformproject.org/licenses/noncommercial/1.0.0/'>PolyForm Noncommercial</a>; the wikis are MIT. Each repo's LICENSE is the canonical statement.",
       copyright:
         "Not affiliated with BMW AG. Designed and built in Poland by <a href='https://emdzej.pl'>Michał Jaskólski</a>. <a href='/privacy'>Support privacy</a> · <a href='mailto:contact@bimmerz.app'>contact@bimmerz.app</a>",
     },
