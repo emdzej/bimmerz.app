@@ -26,6 +26,10 @@ flashing, the SP-Daten folders such as `E46_v74`). Open it from the header's dat
   `Access-Control-Allow-Origin` (`*` or `https://probe.bimmerz.app`), and over HTTPS.
 - **An imported zip**, copied into the browser's own storage (OPFS). Forget it from the same menu.
 
+Installs tend to be big and repetitive (the same scripts in INPA, NCS Expert and WinKFP; an SP-Daten set's SGBDs
+already in EDIABAS). **Utilities → Data bundle builder** turns one or more of them into a minimal folder holding only
+what PROBE reads (below).
+
 A link can hand PROBE a hosted folder: `https://probe.bimmerz.app/?data=https://your.server/bmw/` opens with it
 and remembers it (append `#/inpa` and the like to land on a module). If you already use another source, PROBE asks
 before switching.
@@ -83,6 +87,20 @@ the edited image.
   apply a community patch from [ipo-community-patches](https://github.com/emdzej/ipo-community-patches). Only
   values change, never the code. A patch made for a different version of the script asks first. **Try in
   Diagnose** runs the result without saving; **Download .IPO** and **Save as patch** keep it.
+  It reads INPA's scripts and NCS Expert's (the older v1 format) alike.
+- **Data bundle builder** — merge a BMW install and SP-Daten sets into one minimal data folder.
+  1. **Sources**: open the base folder (or use your current data), then add folders or zips to merge in.
+  2. **What will happen**: before and after, the SP-Daten sets, what each area keeps and leaves out, every reason
+     with its files, scripts that move to where their format belongs, and conflicts (same file, different
+     content) with a choice for each. Nothing is written yet.
+  3. **Write it**: to a new, empty folder; as a zip (up to 4 GB); or by cleaning up the base in place, which lists
+     what it writes and removes and asks you to confirm.
+
+  It keeps EDIABAS's SGBDs and `EDIABAS.INI`, INPA's and NCS Expert's script and configuration folders, NCS coding
+  data, one folder per SP-Daten set and the newest `Translations.csv`. It leaves out programs, drivers,
+  documentation, WinKFP's program tree and every duplicate (compared by content). A set's SGBDs merge into
+  `EDIABAS/Ecu` and its coding data into `NCSEXPER/DATEN/<chassis>`. Every bundle carries `csfs-manifest.json`,
+  so it can be served over HTTP as it is. On a typical install: 2.5 GB down to 1.8 GB.
 - Links to XBUSX, MS43-EMU and the community patch repositories.
 
 ## Support

@@ -38,13 +38,18 @@ probe <group> --help
 | `inpa` | `run`, `compile`, `decompile`, `edit` (a TUI for an IPO's constants), `patch` (create or apply `.patch.yaml`) |
 | `ncs` | `patch` (`.ncsxpatch.yaml` ↔ `.MAN`) |
 | `nfs` | `plan`, `check`, `backup`, `flash` (dry run by default), `verify`, `run`, `configure` |
-| `data` | `manifest <dir>`: write `csfs-manifest.json` so the web app can read the tree over HTTP |
+| `data` | `bundle <out> <sources...>`: merge installs and SP-Daten sets into one minimal folder (with its manifest); `manifest <dir>`: write `csfs-manifest.json` for an existing tree |
 
 ## Hosting a data folder
 
 ```sh
-probe data manifest /srv/bmw          # writes /srv/bmw/csfs-manifest.json
+probe data bundle /srv/bmw ~/BMW/install ~/BMW/E46_v74 E39_v70.zip   # a minimal bundle, manifest included
+probe data bundle /srv/bmw ~/BMW/install --dry-run                   # only show what it would keep and leave out
+probe data manifest /srv/bmw                                         # or: describe a tree you already have
 ```
+
+`bundle` reads its sources and writes a new folder (it refuses a non-empty one); `--report <file>` saves the full
+plan as JSON, `--no-manifest` skips the manifest.
 
 Serve the folder with CORS (`Access-Control-Allow-Origin`) and HTTPS, then open
 `https://probe.bimmerz.app/?data=https://your.server/bmw/`. Regenerate the manifest when the tree changes.
