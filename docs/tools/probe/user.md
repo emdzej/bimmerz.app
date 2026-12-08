@@ -77,10 +77,34 @@ FSW/PSW lists (`.MAN`) and shareable coding patches (`.ncsxpatch.yaml`) import a
 
 - **OEM flash** — from SP-Daten: **Modules** (by HWNR), then **Plan**, **Check**, **Backup**, **Flash**, **Verify**.
 - **BIN files** — **Checksum** (MS42/MS43 CRC-16 and add-32) and **Patches** (VIN, immobiliser, ISN), offline.
-- **Low level** — **Direct DS2** (MS42, MS43, GS20; BMS46 read-only) and **C167 bootmode** (bench, BOOT pin
-  grounded). Each is three steps: identify, read, write.
+- **Low level** — **Direct DS2** (MS42, MS43, GS20; BMS46 read-only) and **Bootmode** (bench, BOOT pin
+  grounded). Each is three steps: identify, read, write. Bootmode has two boards: the **MS42 / MS43 ECU** and the
+  **TV module (C165)**.
 
-Writing changes the ECU: the write buttons are red, and Bootmode checks the image size (512 KB) before it starts.
+Writing changes the ECU: the write buttons are red, and Bootmode checks the image size (512 KB, or 256 KB for the
+TV module) before it starts.
+
+### The TV tuner module
+
+BMW's analog TV tuner module (board 37137.010, a C165 with a 256 KB AMD flash) can be read and written on the bench
+through its boot loader, without desoldering. It takes two adapters:
+
+- **Your I-Bus or K-line cable** on the module's bus pin, powered from 12 V. It only sends.
+- **A 5 V USB-to-serial adapter** with its RX on the processor's pin 20 and GND. It receives. Leave its TX
+  unconnected. The module's bus chip blocks the processor's replies, so they're read straight from the pin.
+
+Then, in **Flash → Bootmode → TV module (C165)**:
+
+1. **Receive port:** choose the second adapter.
+2. Power off, short the boot pad (next to a ground pad, outside the CPU shield), power on.
+3. **Probe** wakes the module, starts the loader and shows the flash chip. If it says the firmware booted, the pad
+   wasn't shorted: power-cycle and try again. A soldered jumper works better than tweezers.
+4. Release the pad, then **Read**: the 256 KB flash to a file, about 10 minutes. Take a second read after another
+   power-up and keep both: they should be identical.
+5. **Write** asks first and says which sectors it will change. Drop a current read as well and it only rewrites the
+   sectors that differ. It checks the flash chip before erasing anything.
+
+Writing to the module hasn't been tried on hardware yet; reading has.
 
 ## Tune
 

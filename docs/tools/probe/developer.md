@@ -37,8 +37,24 @@ probe <group> --help
 | `ediabas` | `jobs`, `job`, `tables`, `table`, `info`, `run`, `decompile`, `explore`, `simulator`, `gateway`, `serve`, `interfaces`, `configure`, `docs` |
 | `inpa` | `run`, `compile`, `decompile`, `edit` (a TUI for an IPO's constants), `patch` (create or apply `.patch.yaml`) |
 | `ncs` | `patch` (`.ncsxpatch.yaml` ↔ `.MAN`) |
-| `nfs` | `plan`, `check`, `backup`, `flash` (dry run by default), `verify`, `run`, `configure` |
+| `nfs` | `plan`, `check`, `backup`, `flash` (dry run by default), `verify`, `run`, `configure`; `directmode` (raw DS2); `bootmode` `probe`, `read`, `write` (MS42/MS43, C167 BSL) and `bootmode tv probe`, `read`, `write` (the C165 TV tuner module) |
 | `data` | `bundle <out> <sources...>`: merge installs and SP-Daten sets into one minimal folder (with its manifest); `manifest <dir>`: write `csfs-manifest.json` for an existing tree |
+
+### Bootmode on the TV tuner module
+
+`probe nfs bootmode tv` reads and writes the C165 TV tuner module's 256 KB flash through its boot loader. The
+default link is split: `--bus` is the I-Bus adapter, which sends, and `--rx` is a TTL adapter on C165 pin 20, which
+receives.
+
+```sh
+probe nfs bootmode tv probe --bus /dev/cu.usbserial-BUS --rx /dev/cu.usbserial-TTL --id
+probe nfs bootmode tv read  --bus … --rx … -o dump-1.bin
+probe nfs bootmode tv write --bus … --rx … -i new.bin --current dump-1.bin --yes
+```
+
+Each run needs a fresh power-up with the boot pad shorted through the first byte. The whole story (why the module's
+bus chip blocks the replies, the memory map, the stubs and how they're checked on an emulated C166) is in the
+repo's [`docs/bootmode-c165-tv.md`](https://github.com/emdzej/probe/blob/main/docs/bootmode-c165-tv.md).
 
 ## Hosting a data folder
 
