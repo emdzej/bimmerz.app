@@ -72,6 +72,9 @@ copies the screen. **Script search** goes back.
    (NCS Dummy or BMW Coding Tool keep one).
 
 FSW/PSW lists (`.MAN`) and shareable coding patches (`.ncsxpatch.yaml`) import and export from the module's toolbar.
+A patch can also add parameters the factory data doesn't have, even a whole new coding block. They're marked
+**custom** in the list and are read and written like the others. NCS Expert doesn't know them, so a `.MAN` made from
+such a patch won't apply there.
 
 ## Flash
 
