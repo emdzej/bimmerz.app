@@ -27,6 +27,7 @@ const research = [
   { name: "MS43 WIKI", details: "The M54's engine ECU, documented: memory map, checksums, every map, DS2, fault codes, pinout.", link: "/tools/ms43-wiki/", open: "https://ms43-wiki.bimmerz.app", openLabel: "Read" },
   { name: "MS42 WIKI", details: "The same reference for the M52TU's Siemens MS42.", link: "/tools/ms42-wiki/", open: "https://ms42-wiki.bimmerz.app", openLabel: "Read" },
   { name: "BMS46 WIKI", details: "The M43TU's ECU: the 256 KB flash layout, 239 maps, checksums and DS2.", link: "/tools/bms46-wiki/", open: "https://bms46-wiki.bimmerz.app", openLabel: "Read" },
+  { name: "TV MODULE WIKI", details: "BMW's TV tuner modules, both generations: hardware, firmware, I-Bus, diagnostic jobs, flash access.", link: "/tools/tv-module-wiki/", open: "https://tv-module-wiki.bimmerz.app", openLabel: "Read" },
   { name: "MS43-EMU", details: "The real MS43 firmware on an emulated C167. Move the sensors, watch injectors, coils and DS2.", link: "/tools/ms43-emu/", open: "https://ms43-emu.bimmerz.app" },
   { name: "XBUSX", details: "I-Bus and K-Bus, written down and implemented: IKE, lights, radio, doors, steering wheel.", link: "/tools/xbusx/", open: "https://xbusx.bimmerz.app" },
 ];

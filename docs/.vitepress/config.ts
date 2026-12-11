@@ -129,6 +129,14 @@ export default defineConfig({
               ],
               collapsed: true,
             },
+            {
+              text: "TV module wiki",
+              items: [
+                { text: "Overview", link: "/tools/tv-module-wiki/" },
+                { text: "Open the wiki ↗", link: "https://tv-module-wiki.bimmerz.app" },
+              ],
+              collapsed: true,
+            },
           ],
         },
         {

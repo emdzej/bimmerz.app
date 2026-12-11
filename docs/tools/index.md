@@ -17,6 +17,7 @@ before.
 | [**MS43 wiki**](./ms43-wiki/) | The M54 engine ECU documented: memory map, checksums, maps, DS2, fault codes, pinout. |
 | [**MS42 wiki**](./ms42-wiki/) | The same reference for the M52TU's Siemens MS42. |
 | [**BMS46 wiki**](./bms46-wiki/) | The same for the M43TU's BMS46, with its 256 KB flash. |
+| [**TV module wiki**](./tv-module-wiki/) | BMW's TV tuner modules, both generations: hardware, firmware, I-Bus commands, diagnostic jobs, flash access. |
 | [**MS43-EMU**](./ms43-emu/) | Run the MS43 engine ECU's firmware in a browser: move the sensors, watch injectors, coils and DS2, swap calibrations live. |
 | [**XBUSX**](./xbusx/) | Watch and interact with the I-Bus / K-Bus comfort messages — IKE, lights, radio, doors, steering wheel. |
 
@@ -51,6 +52,6 @@ heavy for a browser (InstallShield archives, Transbase migrations, RTF decompres
 data. The hosted copies sit behind a sign-in; with your own install, clone the repo, run the importer and serve
 the viewer yourself.
 
-The [MS43](./ms43-wiki/), [MS42](./ms42-wiki/) and [BMS46](./bms46-wiki/) wikis are plain documentation sites
+The [MS43](./ms43-wiki/), [MS42](./ms42-wiki/), [BMS46](./bms46-wiki/) and [TV module](./tv-module-wiki/) wikis are plain documentation sites
 and need nothing installed. [MS43-EMU](./ms43-emu/) brings its own firmware image: pick a file you own and it
 never leaves your machine.
